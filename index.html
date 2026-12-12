@@ -201,6 +201,20 @@ nav a.on{color:var(--ink);background:var(--card);box-shadow:inset 0 -2px 0 var(-
 .top-btn.show{opacity:1;pointer-events:auto;transform:none}.top-btn:hover{border-color:var(--acc);color:var(--acc)}
 .btn:active{transform:translateY(0) scale(.98)}
 @media print{header,.modes,.top-btn,.mock{display:none}body{background:#fff;color:#000}}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:14px}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.bento{grid-template-columns:minmax(0,1fr)}}
+.tile{padding:22px;display:flex;flex-direction:column;transition:border-color .2s}
+.tile:hover{border-color:var(--acc)}
+.tile.big{grid-column:span 2;grid-row:span 2;justify-content:flex-end;background:radial-gradient(420px 240px at 100% 0%,rgba(45,212,191,.18),transparent 70%),var(--card)}
+.tile.wide{grid-column:span 2}
+@media(max-width:520px){.tile.big,.tile.wide{grid-column:auto;grid-row:auto}}
+.tile .n{font:500 12px "JetBrains Mono",monospace;color:var(--acc)}
+.tile h3{font-size:19px;margin:8px 0 6px}.tile.big h3{font-size:clamp(26px,3.2vw,36px);margin-top:auto}
+.tile p{margin:0;color:var(--mute);font-size:14px}.tile.big p{font-size:16px}
+.tile.big .chips{margin-top:18px}
+.tile.hl{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--accInk);border:0}
+.tile.hl p,.tile.hl .n{color:inherit;opacity:.9}
 </style>
 <script>try{var m=localStorage.getItem("theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-mode",m)}catch(e){}</script>
 
@@ -350,9 +364,9 @@ lmsAjax.prototype = Object.<span class="f">extendsObject</span>(
 
 <section id="skills"><div class="w">
   <span class="kick">// skills</span>
-  <h2>Skills, and where I've used them</h2>
+  <h2>Skills</h2>
   <p class="sub">Also: Python, SQL and HTML, plus GitHub, Figma and IBM Cloud.</p>
-  <div class="glass scroll"><table id="sm"></table></div>
+  <div class="bento" id="bento"></div>
 </div></section>
 
 <section id="certifications"><div class="w">
@@ -475,16 +489,19 @@ const cnt=(el,a)=>$(el).innerHTML=a.map(([n,l])=>`<div><b>${n}</b><span>${l}</sp
 cnt('lmsCounts',[[3,'custom tables'],[2,'Business Rules'],[3,'Client Scripts'],[1,'Script Include (GlideAjax)'],[1,'Flow Designer flow'],[2,'UI Policies'],[13,'ACLs'],[2,'roles']]);
 cnt('rpCounts',[[4,'custom tables'],[2,'Transform Maps'],[1,'Business Rule'],[1,'UI Action'],[2,'UI Policies'],[8,'ACLs'],[1,'report'],[1,'related list']]);
 
-const sm=[
-  ['Service Catalog, form to fulfilment',1,0],['Service Portal widgets (fulfiller dashboards)',1,0],['Collaborative Work Management (CWM)',1,0],
-  ['Business Rules',1,1],['Client Scripts and UI Policies',1,1],['Script Includes, GlideAjax',1,1],['GlideRecord scripting',1,1],
-  ['Flow Designer and workflows',1,1],['Variable Sets',1,0],['ACLs and roles',1,1],['Import Sets, Transform Maps',1,1],['Scoped app development',0,1],
-  ['ITOM Event Management',1,0],['REST and SOAP integrations',1,0],['TSM and Order Management',1,0],['ITSM: Incident, Problem, Change',1,0],
-  ['CMDB and CSDM',0,0,'Certified (CIS-DF)'],['Update Sets and migrations',1,0]
+const tiles=[
+ {c:'big',n:'01',t:'Service Catalog, form to fulfilment',p:'8 catalog items built end to end for a healthcare client, with 8 more planned.',chips:['Variable Sets','Client Scripts','Business Rules','Flow Designer']},
+ {c:'',n:'02',t:'Service Portal widgets',p:'Two fulfiller dashboards, used by about 30 fulfillers.'},
+ {c:'',n:'03',t:'Flow Designer',p:'Approval and fulfilment flows. Micro-certified.'},
+ {c:'wide',n:'04',t:'Server and client scripting',p:'Business Rules, Script Includes, GlideAjax, GlideRecord, Client Scripts and UI Policies.'},
+ {c:'hl',n:'05',t:'1,000+ fallouts debugged',p:'TSM and Order Management, across REST integrations.'},
+ {c:'',n:'06',t:'ITOM Event Management',p:'Event rules, event and alert correlation, AMR, Event → Alert → Incident.'},
+ {c:'',n:'07',t:'CMDB and CSDM',p:'CIS-Data Foundations certified.'},
+ {c:'',n:'08',t:'ITSM and CWM',p:'Incident, Problem, Change, and CWM customisation.'},
+ {c:'wide',n:'09',t:'Data and integrations',p:'REST and SOAP APIs, Import Sets, Transform Maps and Update Sets.'},
+ {c:'wide',n:'10',t:'Security and scoped apps',p:'ACLs and roles, and two scoped apps built on my own instance.'}
 ];
-const yes='<span class="y">● Yes</span>',no='<span class="n">—</span>';
-$('sm').innerHTML='<thead><tr><th>skill</th><th>at work</th><th>in my apps</th></tr></thead><tbody>'+
-  sm.map(([s,w,p,n])=>`<tr><td>${s}</td><td>${n?'<span class="y">'+n+'</span>':(w?yes:no)}</td><td>${n?no:(p?yes:no)}</td></tr>`).join('')+'</tbody>';
+$('bento').innerHTML=tiles.map(t=>`<div class="glass tile ${t.c}"><span class="n">${t.n}</span><h3>${t.t}</h3><p>${t.p}</p>${t.chips?`<ul class="chips">${t.chips.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}</div>`).join('');
 
 const certs=[
   ['CSA','Certified System Administrator','ServiceNow · Sep 2026','Platform configuration, users and roles, data, security, Service Catalog and core ITSM administration.'],
