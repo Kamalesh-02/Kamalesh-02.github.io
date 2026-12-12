@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamalesh K B · ServiceNow Developer</title>
+<meta name="claude:search" content="A one-page personal portfolio website for a ServiceNow developer, aimed at recruiters and hiring managers. It shows a summary, headline numbers, work experience, a personal ServiceNow app project, skills, certifications and contact links. Black and white with a mint accent and a drawn order-lifecycle diagram, like a developer resume site or personal landing page.">
+<meta name="description" content="Kamalesh K B, ServiceNow Developer in Chennai. TSM, Order Management and ITSM. CSA and CIS-Data Foundations certified.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#e4e4e4,#262626);--mint:#b8f5d0;--field:light-dark(#b8f5d0,#121a15);--fieldink:light-dark(#0b0b0b,#b8f5d0);--card:light-dark(#f6f6f6,#151515)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.01em;margin-bottom:28px}
+h3{font-size:20px;line-height:1.25}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+p{margin:0 0 14px;max-width:68ch}
+.mute{color:var(--mute)}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.logo{font:700 18px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 10px;font-size:15px;color:var(--mute);border-radius:6px}
+nav a:hover{color:var(--ink);background:var(--card)}
+@media(max-width:700px){nav{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(86vh,760px)}
+.hero .txt{padding:clamp(40px,7vw,96px) clamp(16px,4vw,56px);display:flex;flex-direction:column;justify-content:center;max-width:640px;margin-left:auto;width:100%}
+.role{font:500 20px "Space Grotesk",sans-serif;margin:14px 0 22px}
+.lede{font-size:17px;color:var(--mute)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;border:2px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.meta{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:var(--mute)}
+.pic{background:var(--field);color:var(--fieldink);display:flex;align-items:center;justify-content:center;padding:clamp(20px,4vw,48px)}
+.pic svg{width:100%;max-width:560px;height:auto}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .txt{margin:0;max-width:none}.pic{min-height:360px}}
+
+/* numbers */
+.nums{border-bottom:1px solid var(--line)}
+.nums .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.num{padding:34px 20px 34px 0;border-right:1px solid var(--line);padding-left:20px}
+.num:first-child{padding-left:0}.num:last-child{border-right:0}
+.num b{display:block;font:700 clamp(36px,4.6vw,56px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.num span{display:block;margin-top:10px;font-size:15px;color:var(--mute)}
+@media(max-width:760px){.nums .w{grid-template-columns:repeat(2,minmax(0,1fr))}.num{border-bottom:1px solid var(--line);padding-left:0!important}.num:nth-child(2n){border-right:0;padding-left:16px!important}.num:nth-last-child(-n+2){border-bottom:0}}
+
+section{padding:clamp(56px,8vw,104px) 0;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,64px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.side p{font-size:15px}
+
+/* experience */
+.job{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.when{font-size:14px;color:var(--mute);padding-top:3px}
+.co{color:var(--mute);margin:4px 0 12px;font-size:15px}
+ul{margin:0;padding-left:20px}
+li{margin:0 0 9px;max-width:72ch}
+li strong{background:linear-gradient(transparent 55%,var(--mint) 55%);color:#0b0b0b;padding:0 2px}
+:root[data-theme=dark] li strong{background:none;color:var(--mint)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) li strong{background:none;color:var(--mint)}}
+@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* project */
+.proj{background:var(--field);color:var(--fieldink);border-bottom:0}
+.proj .mute{color:inherit;opacity:.8}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 28px}
+.step{background:var(--bg);color:var(--ink);border-radius:10px;padding:12px 16px;font-weight:600;font-size:15px;flex:1 1 140px}
+.step small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
+.arrow{font:700 20px "Space Grotesk";flex:none}
+@media(max-width:600px){.arrow{display:none}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.tags li{margin:0;border:1.5px solid currentColor;border-radius:999px;padding:4px 12px;font-size:14px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 40px}
+.sk{padding:18px 0;border-top:1px solid var(--line)}
+.sk h3{font-size:17px;margin-bottom:8px}
+.sk p{font-size:15px;color:var(--mute);margin:0}
+
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.cert{background:var(--card);border-radius:14px;padding:22px;display:flex;gap:16px;align-items:flex-start}
+.badge{flex:none;width:52px;height:52px;border-radius:50%;background:var(--mint);color:#0b0b0b;display:grid;place-items:center;font:700 14px "Space Grotesk"}
+.cert p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.edu{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline}
+.edu h3{font-size:20px}
+
+/* contact */
+.contact{background:#0b0b0b;color:#f2f2f2;border-bottom:0}
+.contact h2{font-size:clamp(34px,5vw,56px);max-width:16ch}
+.contact .mute{color:#a8a8a8}
+.contact .btn{border-color:#f2f2f2}
+.contact .btn.solid{background:var(--mint);border-color:var(--mint);color:#0b0b0b}
+.mail{font:700 clamp(20px,3vw,28px) "Space Grotesk",sans-serif;margin:6px 0 4px}.mail a{text-decoration-color:var(--mint);text-underline-offset:6px}
+.note{font-size:13px;color:#a8a8a8;margin-top:22px}
+footer{background:#0b0b0b;color:#8a8a8a;font-size:14px;padding:22px 0;border-top:1px solid #262626}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+  <a class="logo" href="#top">Kamalesh K B</a>
+  <nav aria-label="Sections">
+    <a href="#experience">Experience</a><a href="#project">Project</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="hero">
+  <div class="txt">
+    <h1>Kamalesh K B</h1>
+    <p class="role">ServiceNow Developer · TSM, Order Management &amp; ITSM</p>
+    <p class="lede">I build and fix ServiceNow solutions for a live telecom client: Business Rules, Client Scripts, Script Includes and Flow Designer flows, plus the REST integrations that keep orders moving between systems. When an order falls out, I find out why and make sure it doesn't happen again.</p>
+    <div class="btns">
+      <a class="btn solid" href="https://www.linkedin.com/in/kamalesh12" rel="noopener">LinkedIn</a>
+      <a class="btn" href="resume.pdf" rel="noopener">Resume (PDF)</a>
+    </div>
+    <div class="meta"><span>Chennai, India</span><span>Open to Bangalore, Hyderabad, Pune, Kerala, remote and UAE</span><span>CSA · CIS-Data Foundations</span></div>
+  </div>
+  <div class="pic" aria-hidden="true">
+    <svg viewBox="0 0 520 460" fill="none" stroke="currentColor" stroke-width="2.5" font-family="Space Grotesk, sans-serif">
+      <!-- main order lifecycle -->
+      <g font-size="15" font-weight="700" fill="currentColor" stroke="none">
+        <text x="26" y="52">Order lifecycle</text>
+      </g>
+      <g>
+        <rect x="26" y="78" width="132" height="64" rx="12" style="fill:var(--bg)"/>
+        <rect x="194" y="78" width="132" height="64" rx="12" style="fill:var(--bg)"/>
+        <rect x="362" y="78" width="132" height="64" rx="12" style="fill:var(--bg)"/>
+        <path d="M158 110h30m-8-7 8 7-8 7M326 110h30m-8-7 8 7-8 7"/>
+      </g>
+      <g font-size="15" font-weight="700" style="fill:var(--ink)" stroke="none" text-anchor="middle">
+        <text x="92" y="107">Order in</text><text x="92" y="127" font-size="12" font-weight="500">upstream REST</text>
+        <text x="260" y="107">Fulfil</text><text x="260" y="127" font-size="12" font-weight="500">Business Rules</text>
+        <text x="428" y="107">Complete</text><text x="428" y="127" font-size="12" font-weight="500">downstream</text>
+      </g>
+      <!-- fallout branch -->
+      <path d="M260 142v58" stroke-dasharray="6 6"/>
+      <rect x="170" y="200" width="180" height="70" rx="12" fill="#0b0b0b" stroke="#0b0b0b"/>
+      <g font-weight="700" fill="#b8f5d0" stroke="none" text-anchor="middle">
+        <text x="260" y="231" font-size="16">Fallout</text>
+        <text x="260" y="252" font-size="12" font-weight="500">script error · bad payload</text>
+      </g>
+      <path d="M260 270v40"/>
+      <rect x="140" y="310" width="240" height="64" rx="12" style="fill:var(--bg)"/>
+      <g style="fill:var(--ink)" stroke="none" text-anchor="middle">
+        <text x="260" y="338" font-size="15" font-weight="700">Root cause + permanent fix</text>
+        <text x="260" y="358" font-size="12" font-weight="500">debug · patch · runbook</text>
+      </g>
+      <!-- loop back -->
+      <path d="M380 342h70a20 20 0 0 0 20-20V150m-7 9 7-9 7 9"/>
+      <g fill="currentColor" stroke="none" font-size="13" font-weight="500">
+        <text x="404" y="400" text-anchor="middle">order resumes</text>
+      </g>
+      <path d="M430 388c10-10 26-22 38-40" stroke-width="1.5"/>
+      <!-- stat stamp -->
+      <g fill="currentColor" stroke="none">
+        <text x="26" y="420" font-size="34" font-weight="700">1,000+</text>
+        <text x="26" y="442" font-size="13" font-weight="500">fallouts resolved</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<div class="nums"><div class="w" id="nums"></div></div>
+
+<section id="experience"><div class="w two">
+  <div class="side">
+    <h2>Experience</h2>
+    <p class="mute">1.5+ years on the ServiceNow platform at CubeSimple, Chennai, supporting and extending TSM and Order Management for a telecom client, on top of core ITSM.</p>
+  </div>
+  <div id="jobs"></div>
+</div></section>
+
+<section id="project" class="proj"><div class="w two">
+  <div class="side">
+    <h2>Leave Management app</h2>
+    <p class="mute">Personal project, built on a ServiceNow Personal Developer Instance.</p>
+  </div>
+  <div>
+    <p>A complete leave application built from scratch: employees request leave, managers approve, balances update in real time and everyone is notified, with no manual follow-ups.</p>
+    <div class="flow" aria-label="How a leave request flows">
+      <div class="step">Request<small>Client Scripts and UI Policies validate the form</small></div><span class="arrow">→</span>
+      <div class="step">Approve<small>Manager approval with UI Actions</small></div><span class="arrow">→</span>
+      <div class="step">Update balance<small>Business Rules and Script Includes</small></div><span class="arrow">→</span>
+      <div class="step">Notify<small>Email notifications to both sides</small></div>
+    </div>
+    <ul>
+      <li>Business Rules and Script Includes calculate leave balances and accruals the moment a request is submitted.</li>
+      <li>Client Scripts, UI Policies and UI Actions guide users and block invalid submissions before they reach approval.</li>
+      <li>ACLs, roles and groups give each user access only to the records they should see.</li>
+    </ul>
+    <p style="margin-top:22px"><a class="btn" style="border-color:currentColor" href="https://github.com/Kamalesh-02/Leave-Management-System-ServiceNow-Developer-Instance" rel="noopener">View the code on GitHub</a></p>
+    <ul class="tags"><li>Business Rules</li><li>Script Includes</li><li>Client Scripts</li><li>UI Policies</li><li>UI Actions</li><li>ACLs</li><li>Notifications</li><li>GlideRecord</li></ul>
+  </div>
+</div></section>
+
+<section id="skills"><div class="w">
+  <h2>Skills</h2>
+  <div class="skills" id="sk"></div>
+</div></section>
+
+<section id="certifications"><div class="w">
+  <h2>Certifications</h2>
+  <div class="certs" id="certs"></div>
+  <div class="edu">
+    <h3>B.Tech, Information Technology</h3>
+    <span class="mute">B.S. Abdur Rahman Crescent Institute of Science &amp; Technology, Chennai · 2020 – 2024 · CGPA 8.27/10</span>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="w">
+  <h2>Hiring a ServiceNow developer?</h2>
+  <p class="mute">I'm looking for a ServiceNow Developer role in India (Chennai, Bangalore, Hyderabad, Pune, Kerala or remote) or the UAE. Email me or message me on LinkedIn.</p>
+  <p class="mail"><a href="mailto:Kamalesh.Tech.IT@gmail.com">Kamalesh.Tech.IT@gmail.com</a></p>
+  <div class="btns">
+    <a class="btn solid" href="https://www.linkedin.com/in/kamalesh12" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/Kamalesh-02" rel="noopener">GitHub</a>
+    <a class="btn" href="resume.pdf" rel="noopener">Resume (PDF)</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">© 2026 Kamalesh K B · ServiceNow Developer, Chennai</div></footer>
+
+<script>
+{
+const nums=[
+  ['1,000+','TSM order fallouts resolved'],
+  ['60%','fewer recurring fallouts'],
+  ['40%','less triage time for the support team'],
+  ['2,000+','Incident, Problem and Change tickets resolved']
+];
+document.getElementById('nums').innerHTML=nums.map(([b,s])=>`<div class="num"><b>${b}</b><span>${s}</span></div>`).join('');
+
+const jobs=[
+  {t:'Analyst, ServiceNow',when:'Dec 2025 – Present',items:[
+    'Resolved <strong>1,000+ TSM order fallouts</strong> by debugging Business Rules, Script Includes and workflow failures, cutting recurring fallouts by <strong>60%</strong>.',
+    'Built permanent fixes in custom workflows, Business Rules and API integrations after root-cause analysis, reducing repeat incidents by 35%.',
+    'Led 25+ P1/P2 incident bridge calls as the client’s technical point of contact, cutting average resolution time by 25%.',
+    'Validated upstream and downstream REST integrations across the order lifecycle, catching failures early and holding SLA compliance above 95%.',
+    'Wrote fallout runbooks and troubleshooting guides that cut triage time for the support team by <strong>40%</strong>.'
+  ]},
+  {t:'Analyst Trainee, ServiceNow',when:'Jun 2025 – Dec 2025',items:[
+    'Configured TSM and Order Management forms, workflows and conditional field logic used by 15+ order-handling staff.',
+    'Resolved <strong>2,000+ Incident, Problem and Change tickets</strong> within SLA as L1/L2 support, with about 90% first-contact resolution.',
+    'Ran data imports (Import Sets, Transform Maps), user, group and role administration and Update Set migrations across instances with zero rollbacks.'
+  ]}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.when}</div><div><h3>${j.t}</h3><p class="co">CubeSimple · Chennai</p><ul>${j.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`).join('');
+
+const sk=[
+  ['ServiceNow development','Business Rules, Client Scripts, Script Includes, GlideRecord, GlideAjax, UI Policies, UI Actions, Data Policies, ACLs, Notifications, Update Sets'],
+  ['Platform and modules','TSM, Order Management, ITSM (Incident, Problem, Change), Service Catalog, Flow Designer, Workflow Editor, CMDB, CSDM, Import Sets, Transform Maps'],
+  ['Integrations','REST and SOAP APIs, JSON, integration error analysis, upstream and downstream order validation'],
+  ['Languages','JavaScript, Python, SQL, HTML'],
+  ['Ways of working','P1/P2 incident bridges, root-cause analysis, client communication, runbooks and technical documentation']
+];
+document.getElementById('sk').innerHTML=sk.map(([h,p])=>`<div class="sk"><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const certs=[
+  ['CSA','Certified System Administrator','ServiceNow'],
+  ['CIS','Certified Implementation Specialist – Data Foundations','ServiceNow · CMDB and CSDM'],
+  ['FD','Micro-Certification – Flow Designer','ServiceNow']
+];
+document.getElementById('certs').innerHTML=certs.map(([a,t,p])=>`<div class="cert"><div class="badge">${a}</div><div><h3>${t}</h3><p>${p}</p></div></div>`).join('');
+}
+</script>
+</body>
+</html>
