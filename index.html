@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kamalesh K B · ServiceNow Developer</title>
 <meta name="claude:search" content="A one-page personal portfolio website for a ServiceNow developer, aimed at recruiters and hiring managers. It shows a summary, headline numbers, work experience, a personal ServiceNow app project, skills, certifications and contact links. Black and white with a mint accent and a drawn order-lifecycle diagram, like a developer resume site or personal landing page.">
-<meta name="description" content="Kamalesh K B, ServiceNow Developer in Chennai. TSM, Order Management and ITSM. CSA and CIS-Data Foundations certified.">
+<meta name="description" content="Kamalesh K B, ServiceNow Developer in Chennai. Service Catalog, Service Portal, CWM and ITSM; previously TSM and Order Management. CSA and CIS-Data Foundations certified.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -147,6 +147,8 @@ table.sm{border-collapse:collapse;width:100%;max-width:860px;font-size:15px}
 .eduwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:48px}
 .eduwrap h3{margin-bottom:12px}
 @media(max-width:760px){.eduwrap{grid-template-columns:minmax(0,1fr)}}
+.grp{font-size:20px;margin:36px 0 16px}.grp:first-of-type{margin-top:8px}
+.numcap{font-size:13px;color:var(--mute);margin:-8px auto 14px;max-width:1240px}
 </style>
 </head>
 <body>
@@ -162,8 +164,8 @@ table.sm{border-collapse:collapse;width:100%;max-width:860px;font-size:15px}
 <div class="hero">
   <div class="txt">
     <h1>Kamalesh K B</h1>
-    <p class="role">ServiceNow Developer · TSM, Order Management &amp; ITSM</p>
-    <p class="lede">I build and fix ServiceNow solutions for a live telecom client: Business Rules, Client Scripts, Script Includes and Flow Designer flows, plus the REST integrations that keep orders moving between systems. When an order falls out, I find out why and make sure it doesn't happen again.</p>
+    <p class="role">ServiceNow Developer · ITSM, Service Catalog &amp; Service Portal</p>
+    <p class="lede">I build ServiceNow solutions for a US healthcare client: Service Catalog items from the request form through to fulfilment, Service Portal dashboards where fulfillers do their whole job without opening the platform, and Collaborative Work Management (CWM). Before that I kept a telecom client's order pipeline running, resolving 1,000+ order fallouts.</p>
     <div class="btns">
       <a class="btn solid" href="https://www.linkedin.com/in/kamalesh12" rel="noopener">LinkedIn</a>
       <a class="btn" href="resume.pdf" rel="noopener">Resume (PDF)</a>
@@ -172,71 +174,65 @@ table.sm{border-collapse:collapse;width:100%;max-width:860px;font-size:15px}
   </div>
   <div class="pic" aria-hidden="true">
     <svg viewBox="0 0 520 460" fill="none" stroke="currentColor" stroke-width="2.5" font-family="Space Grotesk, sans-serif">
-      <!-- main order lifecycle -->
-      <g font-size="15" font-weight="700" fill="currentColor" stroke="none">
-        <text x="26" y="52">Order lifecycle</text>
+      <text x="26" y="46" font-size="15" font-weight="700" fill="currentColor" stroke="none">Service Catalog, form to fulfilment</text>
+      <rect x="26" y="68" width="140" height="100" rx="12" style="fill:var(--bg)"/>
+      <rect x="196" y="68" width="140" height="100" rx="12" style="fill:var(--bg)"/>
+      <rect x="366" y="68" width="128" height="100" rx="12" style="fill:var(--bg)"/>
+      <path d="M166 118h24m-8-7 8 7-8 7M336 118h24m-8-7 8 7-8 7"/>
+      <g stroke-width="2" style="stroke:var(--ink)">
+        <path d="M42 118h108M42 136h108M42 154h64" stroke-opacity=".35"/>
+        <circle cx="226" cy="132" r="7"/><circle cx="266" cy="148" r="7"/><circle cx="306" cy="132" r="7"/>
+        <path d="M233 136l26 9M273 145l26-9" stroke-opacity=".6"/>
+        <rect x="382" y="128" width="96" height="26" rx="6" stroke-opacity=".6"/>
       </g>
-      <g>
-        <rect x="26" y="78" width="132" height="64" rx="12" style="fill:var(--bg)"/>
-        <rect x="194" y="78" width="132" height="64" rx="12" style="fill:var(--bg)"/>
-        <rect x="362" y="78" width="132" height="64" rx="12" style="fill:var(--bg)"/>
-        <path d="M158 110h30m-8-7 8 7-8 7M326 110h30m-8-7 8 7-8 7"/>
+      <g font-size="14" font-weight="700" stroke="none" style="fill:var(--ink)">
+        <text x="42" y="96">Catalog form</text><text x="212" y="96">Approval</text><text x="382" y="96">Task created</text>
+        <text x="392" y="146" font-size="11" font-weight="500">Fulfilment task</text>
       </g>
-      <g font-size="15" font-weight="700" style="fill:var(--ink)" stroke="none" text-anchor="middle">
-        <text x="92" y="107">Order in</text><text x="92" y="127" font-size="12" font-weight="500">upstream REST</text>
-        <text x="260" y="107">Fulfil</text><text x="260" y="127" font-size="12" font-weight="500">Business Rules</text>
-        <text x="428" y="107">Complete</text><text x="428" y="127" font-size="12" font-weight="500">downstream</text>
+      <path d="M430 168v34m-7-8 7 8 7-8"/>
+      <rect x="26" y="206" width="468" height="178" rx="14" fill="#0b0b0b" stroke="#0b0b0b"/>
+      <text x="46" y="236" font-size="15" font-weight="700" fill="#b8f5d0" stroke="none">Fulfiller portal · Service Portal</text>
+      <g stroke="#b8f5d0" stroke-width="1.5">
+        <rect x="46" y="252" width="206" height="114" rx="10"/>
+        <rect x="268" y="252" width="206" height="114" rx="10"/>
       </g>
-      <!-- fallout branch -->
-      <path d="M260 142v58" stroke-dasharray="6 6"/>
-      <rect x="170" y="200" width="180" height="70" rx="12" fill="#0b0b0b" stroke="#0b0b0b"/>
-      <g font-weight="700" fill="#b8f5d0" stroke="none" text-anchor="middle">
-        <text x="260" y="231" font-size="16">Fallout</text>
-        <text x="260" y="252" font-size="12" font-weight="500">script error · bad payload</text>
+      <g fill="#b8f5d0" stroke="none" font-size="12" font-weight="700">
+        <text x="60" y="274">Dashboard 1</text><text x="282" y="274">Dashboard 2</text>
+        <rect x="60" y="288" width="150" height="8" rx="4" opacity=".9"/><rect x="60" y="306" width="118" height="8" rx="4" opacity=".7"/><rect x="60" y="324" width="170" height="8" rx="4" opacity=".5"/><rect x="60" y="342" width="90" height="8" rx="4" opacity=".35"/>
+        <rect x="290" y="326" width="22" height="26" rx="3"/><rect x="322" y="306" width="22" height="46" rx="3"/><rect x="354" y="292" width="22" height="60" rx="3"/><rect x="386" y="314" width="22" height="38" rx="3"/><rect x="418" y="300" width="22" height="52" rx="3"/>
       </g>
-      <path d="M260 270v40"/>
-      <rect x="140" y="310" width="240" height="64" rx="12" style="fill:var(--bg)"/>
-      <g style="fill:var(--ink)" stroke="none" text-anchor="middle">
-        <text x="260" y="338" font-size="15" font-weight="700">Root cause + permanent fix</text>
-        <text x="260" y="358" font-size="12" font-weight="500">debug · patch · runbook</text>
-      </g>
-      <!-- loop back -->
-      <path d="M380 342h70a20 20 0 0 0 20-20V150m-7 9 7-9 7 9"/>
-      <g fill="currentColor" stroke="none" font-size="13" font-weight="500">
-        <text x="404" y="400" text-anchor="middle">order resumes</text>
-      </g>
-      <path d="M430 388c10-10 26-22 38-40" stroke-width="1.5"/>
-      <!-- stat stamp -->
-      <g fill="currentColor" stroke="none">
-        <text x="26" y="420" font-size="34" font-weight="700">1,000+</text>
-        <text x="26" y="442" font-size="13" font-weight="500">fallouts resolved</text>
-      </g>
+      <circle cx="40" cy="422" r="14" style="fill:var(--bg)"/>
+      <path d="M33 422l5 5 9-10"/>
+      <text x="64" y="427" font-size="15" font-weight="700" fill="currentColor" stroke="none">Fulfilled in the portal, no platform UI needed</text>
     </svg>
   </div>
 </div>
 
-<div class="nums"><div class="w" id="nums"></div></div>
+<div class="nums"><div class="w" id="nums"></div><p class="w numcap">Figures from my telecom engagement.</p></div>
 
 <section id="about"><div class="w two">
   <div class="side"><h2>About</h2></div>
   <div class="about">
-    <p class="big">I'm a ServiceNow developer who spends most days inside a live telecom order pipeline, where a broken Business Rule or a bad API payload means a customer's order stops moving.</p>
-    <p>I joined CubeSimple in Chennai in June 2025 as an Analyst Trainee and was promoted to Analyst in December 2025. My work sits on Telecommunications Service Management (TSM) and Order Management, plus core ITSM. I debug and fix scripts and workflows, validate the REST integrations on either side of an order, and act as the client's technical contact on P1/P2 bridge calls.</p>
-    <p>Outside work, I build scoped apps on my own Personal Developer Instance to practise the full build side of the platform: data model, scripting, Flow Designer, security and Import Sets. Two of them are below, with their source on GitHub.</p>
-    <p>I hold a B.Tech in Information Technology (CGPA 8.27) and I'm certified as a ServiceNow CSA and CIS-Data Foundations. I'm now looking for a ServiceNow Developer role with more build work.</p>
+    <p class="big">I'm a ServiceNow developer at CubeSimple in Chennai. My work has moved from keeping a live platform healthy to building new things on it.</p>
+    <p>I joined CubeSimple in June 2025 as an Analyst Trainee and was promoted to Analyst in December 2025. Today I'm on development work for a US healthcare client. I build Service Catalog items end to end, from the request form to fulfilment, and I built two Service Portal dashboards so fulfillers can work their tasks in the portal instead of the platform UI. I also work on Collaborative Work Management (CWM).</p>
+    <p>Before that I spent a month on ITOM Event Management for a global data-centre client. Earlier still, I supported a US telecom client's TSM and Order Management. There I debugged Business Rules, Script Includes and REST integrations behind 1,000+ order fallouts and led P1/P2 incident bridges.</p>
+    <p>Outside work, I build scoped apps on my own Personal Developer Instance. Two of them are below, with their source on GitHub. I hold a B.Tech in Information Technology (CGPA 8.27) and I'm certified as a ServiceNow CSA and CIS-Data Foundations.</p>
   </div>
 </div></section>
 
 <section id="work"><div class="w">
-  <h2>How I work on production issues</h2>
-  <p class="mute intro">Three kinds of problems I handle every week. Client names and data are left out.</p>
+  <h2>What I build and fix</h2>
+  <h3 class="grp">Now: development for a healthcare client</h3>
+  <div class="cases" id="casesNow"></div>
+  <h3 class="grp">Earlier: production support for a telecom client</h3>
   <div class="cases" id="cases"></div>
 </div></section>
 
 <section id="experience"><div class="w two">
   <div class="side">
     <h2>Experience</h2>
-    <p class="mute">1.5+ years on the ServiceNow platform at CubeSimple, Chennai, supporting and extending TSM and Order Management for a telecom client, on top of core ITSM.</p>
+    <p class="mute">CubeSimple, Chennai<br>Analyst Trainee, ServiceNow · Jun 2025 – Dec 2025<br>Analyst, ServiceNow · Dec 2025 – Present</p>
+    <p class="mute">Client engagements, newest first.</p>
   </div>
   <div id="jobs"></div>
 </div></section>
@@ -385,26 +381,50 @@ const cases=[
    u:['REST APIs','JSON','Runbooks','SLA monitoring'],
    r:['SLA compliance above 95%','40% less triage time']}
 ];
+const casesNow=[
+  {t:'Service Catalog, form to fulfilment',
+   p:'Requests need a clear form for the requester and a clean path through approval to the team that does the work.',
+   a:'Build catalog items end to end: the request form and its variables, the logic behind it, approvals and the fulfilment tasks that follow.',
+   u:['Service Catalog','Catalog item forms','Approvals','Fulfilment']},
+  {t:'Fulfiller dashboards in Service Portal',
+   p:'Fulfillers had to switch into the platform UI to work their tasks.',
+   a:'Built two Service Portal dashboards where fulfillers see and complete their work in the portal itself, so they never need the platform UI.',
+   u:['Service Portal','Dashboards','Fulfilment','User experience']},
+  {t:'Collaborative Work Management',
+   p:'Teams need to plan and track work together on the platform.',
+   a:'Development work on ServiceNow CWM for the same client.',
+   u:['CWM','ITSM']}
+];
+$('casesNow').innerHTML=casesNow.map(c=>`<article class="case"><h3>${c.t}</h3>
+  <dl><dt>The need</dt><dd>${c.p}</dd><dt>What I do</dt><dd>${c.a}</dd></dl>
+  <ul class="tags">${c.u.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
 $('cases').innerHTML=cases.map((c,i)=>`<article class="case"><h3>${c.t}</h3>
   <dl><dt>Problem</dt><dd>${c.p}</dd><dt>What I do</dt><dd>${c.a}</dd></dl>
   <ul class="tags">${c.u.map(x=>`<li>${x}</li>`).join('')}</ul>
   <div class="res">${c.r.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
 
 const jobs=[
-  {t:'Analyst, ServiceNow',when:'Dec 2025 – Present',items:[
+  {t:'ServiceNow development',c:'US healthcare client',when:'Current',items:[
+    'Building Service Catalog items end to end, from the request form through approval to fulfilment.',
+    'Built two Service Portal dashboards so fulfillers work their tasks in the portal rather than the platform UI.',
+    'Development on Collaborative Work Management (CWM).'
+  ]},
+  {t:'ITOM Event Management',c:'Global data-centre client',when:'1 month',items:[
+    'Short engagement on ITOM Event Management, working with events and alerts.'
+  ]},
+  {t:'TSM, Order Management and ITSM',c:'US telecom client',when:'Earlier',items:[
     'Resolved <strong>1,000+ TSM order fallouts</strong> by debugging Business Rules, Script Includes and workflow failures, cutting recurring fallouts by <strong>60%</strong>.',
     'Built permanent fixes in custom workflows, Business Rules and API integrations after root-cause analysis, reducing repeat incidents by 35%.',
     'Led 25+ P1/P2 incident bridge calls as the client’s technical point of contact, cutting average resolution time by 25%.',
     'Validated upstream and downstream REST integrations across the order lifecycle, catching failures early and holding SLA compliance above 95%.',
-    'Wrote fallout runbooks and troubleshooting guides that cut triage time for the support team by <strong>40%</strong>.'
-  ]},
-  {t:'Analyst Trainee, ServiceNow',when:'Jun 2025 – Dec 2025',items:[
+    'Wrote fallout runbooks and troubleshooting guides that cut triage time for the support team by <strong>40%</strong>.',
     'Configured TSM and Order Management forms, workflows and conditional field logic used by 15+ order-handling staff.',
     'Resolved <strong>2,000+ Incident, Problem and Change tickets</strong> within SLA as L1/L2 support, with about 90% first-contact resolution.',
     'Ran data imports (Import Sets, Transform Maps), user, group and role administration and Update Set migrations across instances with zero rollbacks.'
   ]}
 ];
-$('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.when}</div><div><h3>${j.t}</h3><p class="co">CubeSimple · Chennai</p><ul>${j.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`).join('');
+$('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.when}</div><div><h3>${j.t}</h3><p class="co">${j.c}</p><ul>${j.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`).join('');
 
 const dm=[
   ['Leave Calculator','leave policy per country: leave type, days per year, yearly or monthly assignment, start and end month'],
@@ -421,8 +441,8 @@ const Y='●';
 const sm=[
   ['Business Rules',1,1],['Client Scripts and UI Policies',1,1],['Script Includes, GlideAjax',1,1],['GlideRecord scripting',1,1],
   ['Flow Designer and workflows',1,1],['ACLs and roles',1,1],['Import Sets, Transform Maps',1,1],['Scoped app development',0,1],
-  ['REST and SOAP integrations',1,0],['TSM and Order Management',1,0],['ITSM: Incident, Problem, Change',1,0],
-  ['CMDB and CSDM',0,0,'Certified (CIS-DF)'],['Update Sets and migrations',1,0],['Service Catalog',1,0]
+  ['Service Portal (fulfiller dashboards)',1,0],['Service Catalog, form to fulfilment',1,0],['Collaborative Work Management (CWM)',1,0],['ITOM Event Management',1,0,'1-month engagement'],['REST and SOAP integrations',1,0],['TSM and Order Management',1,0],['ITSM: Incident, Problem, Change',1,0],
+  ['CMDB and CSDM',0,0,'Certified (CIS-DF)'],['Update Sets and migrations',1,0]
 ];
 $('sm').innerHTML='<thead><tr><th>Skill</th><th>At work</th><th>In my apps</th></tr></thead><tbody>'+
   sm.map(([s,w,p,n])=>`<tr><td>${s}</td><td>${n?n:(w?'<span class="y">'+Y+'</span> Yes':'<span class="mute">–</span>')}</td><td>${n?'':(p?'<span class="y">'+Y+'</span> Yes':'<span class="mute">–</span>')}</td></tr>`).join('')+'</tbody>';
