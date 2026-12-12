@@ -4,214 +4,209 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kamalesh K B · ServiceNow Developer</title>
-<meta name="claude:search" content="A one-page personal portfolio website for a ServiceNow developer, aimed at recruiters and hiring managers. It shows a summary, headline numbers, work experience, a personal ServiceNow app project, skills, certifications and contact links. Black and white with a mint accent and a drawn order-lifecycle diagram, like a developer resume site or personal landing page.">
-<meta name="description" content="Kamalesh K B, ServiceNow Developer in Chennai. Service Catalog, Service Portal, CWM and ITSM; previously TSM and Order Management. CSA and CIS-Data Foundations certified.">
+<meta name="claude:search" content="A one-page personal portfolio website for a ServiceNow developer, aimed at recruiters and hiring managers. It covers current Service Catalog, Service Portal and CWM work, earlier ITOM and telecom support work, two personal ServiceNow apps with code, skills, certifications and contact links. Dark developer style with a teal-to-blue glow, glass cards and monospace details.">
+<meta name="description" content="Kamalesh K B, ServiceNow Developer in Chennai. Service Catalog, Service Portal, CWM and ITSM; previously ITOM Event Management and TSM. CSA and CIS-Data Foundations certified.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#e4e4e4,#262626);--mint:#b8f5d0;--field:light-dark(#b8f5d0,#121a15);--fieldink:light-dark(#0b0b0b,#b8f5d0);--card:light-dark(#f6f6f6,#151515)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0a0e14;--bg2:#0d121a;--card:rgba(255,255,255,.035);--line:#1e2632;--line2:#2b3644;--ink:#e6edf3;--mute:#9aa7b4;--acc:#2dd4bf;--acc2:#60a5fa;--accInk:#04201c;--mono:#9fd8ff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
-h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
-h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.01em;margin-bottom:28px}
-h3{font-size:20px;line-height:1.25}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.1;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:12px}
+h3{font-size:20px;font-weight:700}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
-.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-p{margin:0 0 14px;max-width:68ch}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+p{margin:0 0 14px;max-width:70ch}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.w{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 .mute{color:var(--mute)}
+.grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{font:500 13px "JetBrains Mono",monospace;color:var(--acc);margin-bottom:12px;display:block}
+section{padding:clamp(64px,9vw,112px) 0;position:relative}
+.sub{font-size:17px;color:var(--mute);margin-bottom:40px}
 
 /* nav */
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
-.logo{font:700 18px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{text-decoration:none;padding:10px 10px;font-size:15px;color:var(--mute);border-radius:6px}
+header{position:sticky;top:0;z-index:10;background:rgba(10,14,20,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font:500 15px "JetBrains Mono",monospace;text-decoration:none;margin-right:auto}
+.logo b{color:var(--acc);font-weight:500}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute);font-size:14px;padding:10px 12px;border-radius:8px}
 nav a:hover{color:var(--ink);background:var(--card)}
-@media(max-width:700px){nav{display:none}}
+@media(max-width:760px){nav{display:none}}
+
+/* buttons, chips */
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line2);transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--acc)}
+.btn.pri{background:linear-gradient(90deg,var(--acc),#5eead4);color:var(--accInk);border:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.chips li{font:500 12px "JetBrains Mono",monospace;color:var(--mono);background:#101924;border:1px solid #223042;border-radius:999px;padding:4px 10px}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:18px}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(86vh,760px)}
-.hero .txt{padding:clamp(40px,7vw,96px) clamp(16px,4vw,56px);display:flex;flex-direction:column;justify-content:center;max-width:640px;margin-left:auto;width:100%}
-.role{font:500 20px "Space Grotesk",sans-serif;margin:14px 0 22px}
-.lede{font-size:17px;color:var(--mute)}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;border:2px solid var(--ink)}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.btn:hover{transform:translateY(-1px)}
-.meta{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:var(--mute)}
-.pic{background:var(--field);color:var(--fieldink);display:flex;align-items:center;justify-content:center;padding:clamp(20px,4vw,48px)}
-.pic svg{width:100%;max-width:560px;height:auto}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .txt{margin:0;max-width:none}.pic{min-height:360px}}
+.hero{padding:clamp(48px,7vw,96px) 0 40px;background:radial-gradient(700px 380px at 85% 15%,rgba(45,212,191,.16),transparent 70%),radial-gradient(600px 360px at 0% 100%,rgba(96,165,250,.13),transparent 70%)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 14px;border-radius:999px;background:rgba(45,212,191,.1);color:#5eead4;border:1px solid rgba(45,212,191,.3);margin-bottom:22px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.hero h1{font-size:clamp(40px,6vw,66px);font-weight:800;line-height:1.02;letter-spacing:-.03em}
+.hero .name{font:500 15px "JetBrains Mono",monospace;color:var(--mute);margin:0 0 14px}
+.lede{font-size:18px;color:var(--mute);margin:22px 0 28px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:26px;font-size:14px;color:var(--mute)}
 
-/* numbers */
-.nums{border-bottom:1px solid var(--line)}
-.nums .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.num{padding:34px 20px 34px 0;border-right:1px solid var(--line);padding-left:20px}
-.num:first-child{padding-left:0}.num:last-child{border-right:0}
-.num b{display:block;font:700 clamp(36px,4.6vw,56px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
-.num span{display:block;margin-top:10px;font-size:15px;color:var(--mute)}
-@media(max-width:760px){.nums .w{grid-template-columns:repeat(2,minmax(0,1fr))}.num{border-bottom:1px solid var(--line);padding-left:0!important}.num:nth-child(2n){border-right:0;padding-left:16px!important}.num:nth-last-child(-n+2){border-bottom:0}}
+/* portal mock */
+.mock{padding:0;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.mbar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.mbar i{width:10px;height:10px;border-radius:50%;background:#2b3644}.mbar i:first-child{background:#f87171}.mbar i:nth-child(2){background:#fbbf24}.mbar i:nth-child(3){background:#34d399}
+.mbar span{margin-left:10px}
+.mbody{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel{background:#0e1621;border:1px solid #1f2d3d;border-radius:12px;padding:14px}
+.panel h4{font:600 13px Inter,sans-serif;margin-bottom:12px;color:var(--ink)}
+.row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.row .d{width:8px;height:8px;border-radius:50%;flex:none}
+.row .l{height:7px;border-radius:4px;background:#22344a}
+.bars{display:flex;align-items:flex-end;gap:8px;height:92px}
+.bars div{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--acc),#1d6f8a)}
+.mflow{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.mflow b{font-weight:500;color:var(--ink);background:#101924;border:1px solid #223042;border-radius:8px;padding:6px 10px}
+.mflow b:last-child{color:var(--accInk);background:var(--acc);border-color:var(--acc)}
+.mcap{font-size:13px;color:var(--mute);margin:12px 4px 0}
 
-section{padding:clamp(56px,8vw,104px) 0;border-bottom:1px solid var(--line)}
-.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,64px)}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{padding:20px}
+.stat b{display:block;font:800 clamp(30px,4vw,44px)/1 "Plus Jakarta Sans",sans-serif;color:#5eead4;letter-spacing:-.02em}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.big{font:600 clamp(20px,2.3vw,26px)/1.4 "Plus Jakarta Sans",sans-serif;color:var(--ink);margin-bottom:22px}
+.about p:not(.big){color:var(--mute)}
+
+/* work cards */
+.grp{display:flex;align-items:center;gap:12px;font:600 15px Inter,sans-serif;color:var(--ink);margin:8px 0 18px}
+.grp span{font:500 12px "JetBrains Mono",monospace;color:var(--acc);border:1px solid rgba(45,212,191,.35);border-radius:999px;padding:3px 10px}
+.grp.old span{color:var(--mute);border-color:var(--line2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:48px}
+.case{padding:26px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.case:hover{border-color:#2b4a55;transform:translateY(-2px)}
+.case h3{margin-bottom:14px}
+.case dl{margin:0 0 18px}.case dt{font:500 12px "JetBrains Mono",monospace;color:var(--acc);margin-top:12px}.case dd{margin:4px 0 0;color:var(--mute);font-size:15px}
+.res{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:6px}
+.res span{font:700 16px "Plus Jakarta Sans",sans-serif}
+.res span::before{content:"↳ ";color:var(--acc)}
+.case .chips{margin-bottom:18px}
+
+/* timeline */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--acc),var(--acc2) 60%,var(--line))}
+.job{position:relative;padding:0 0 40px}
+.job::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.job:first-child::before{background:var(--acc);box-shadow:0 0 14px var(--acc)}
+.when{font:500 13px "JetBrains Mono",monospace;color:var(--acc)}
+.job h3{margin:6px 0 2px}
+.co{color:var(--mute);font-size:15px;margin-bottom:12px}
+.job ul{margin:0;padding-left:18px;color:#c9d3dd}.job li{margin-bottom:8px;max-width:72ch}
+li strong{color:#5eead4;font-weight:600}
 .side p{font-size:15px}
 
-/* experience */
-.job{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:20px;padding:26px 0;border-top:1px solid var(--line)}
-.job:first-of-type{border-top:0;padding-top:0}
-.when{font-size:14px;color:var(--mute);padding-top:3px}
-.co{color:var(--mute);margin:4px 0 12px;font-size:15px}
-ul{margin:0;padding-left:20px}
-li{margin:0 0 9px;max-width:72ch}
-li strong{background:linear-gradient(transparent 55%,var(--mint) 55%);color:#0b0b0b;padding:0 2px}
-:root[data-theme=dark] li strong{background:none;color:var(--mint)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) li strong{background:none;color:var(--mint)}}
-@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr);gap:6px}}
-
-/* project */
-.proj{background:var(--field);color:var(--fieldink);border-bottom:0}
-.proj .mute{color:inherit;opacity:.8}
-.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 28px}
-.step{background:var(--bg);color:var(--ink);border-radius:10px;padding:12px 16px;font-weight:600;font-size:15px;flex:1 1 140px}
-.step small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
-.arrow{font:700 20px "Space Grotesk";flex:none}
-@media(max-width:600px){.arrow{display:none}}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
-.tags li{margin:0;border:1.5px solid currentColor;border-radius:999px;padding:4px 12px;font-size:14px}
+/* projects */
+.proj{background:var(--bg2);border-block:1px solid var(--line)}
+.pj{padding:clamp(20px,3vw,36px);margin-top:22px}
+.pjhead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.pjhead h3{font-size:clamp(24px,3vw,30px);font-weight:800}
+.pjhead p{margin:6px 0 0;font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 8px;counter-reset:s}
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.step{background:#0e1621;border:1px solid #1f2d3d;border-radius:14px;padding:16px;font-weight:600}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font:500 12px "JetBrains Mono",monospace;color:var(--acc);margin-bottom:6px}
+.step small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:4px;line-height:1.5}
+.pjgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);margin-top:16px}
+@media(max-width:900px){.pjgrid{grid-template-columns:minmax(0,1fr)}}
+h4{font-size:15px;font-weight:700;margin:22px 0 10px}
+.pj ul{padding-left:18px;color:#c9d3dd}.pj li{margin-bottom:8px}
+.dm{list-style:none;padding:0!important}.dm li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}.dm b{display:block;color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:500;font-size:14px}
+.counts{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;align-content:start}
+.counts div{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0e1621}
+.counts b{display:block;font:800 26px/1 "Plus Jakarta Sans",sans-serif;color:#5eead4}.counts span{font-size:13px;color:var(--mute)}
+pre{margin:0;background:#070a0f;border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;font:13px/1.6 "JetBrains Mono",monospace;color:#c9d3dd}
+.k{color:#c792ea}.s{color:#a5e8b9}.f{color:#82aaff}.c{color:#5c6b7a}
+.cap{font-size:14px;color:var(--mute);margin-top:10px}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 40px}
-.sk{padding:18px 0;border-top:1px solid var(--line)}
-.sk h3{font-size:17px;margin-bottom:8px}
-.sk p{font-size:15px;color:var(--mute);margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line)}
+th{font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+td:first-child{font-weight:500}td:not(:first-child){white-space:nowrap;width:22%}
+.y{color:#5eead4}.n{color:#3b4757}
+tbody tr:hover{background:var(--card)}
 
 /* certs */
 .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.cert{background:var(--card);border-radius:14px;padding:22px;display:flex;gap:16px;align-items:flex-start}
-.badge{flex:none;width:52px;height:52px;border-radius:50%;background:var(--mint);color:#0b0b0b;display:grid;place-items:center;font:700 14px "Space Grotesk"}
-.cert p{margin:4px 0 0;font-size:14px;color:var(--mute)}
-.edu{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline}
-.edu h3{font-size:20px}
+.cert{padding:24px;display:flex;gap:16px;align-items:flex-start}
+.badge{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font:700 14px "JetBrains Mono",monospace;color:var(--accInk);background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.cert h3{font-size:17px}.cert p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.cert .cd{color:#c9d3dd}
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:760px){.edu{grid-template-columns:minmax(0,1fr)}}
+.edu .glass{padding:24px}.edu h3{font-size:17px;margin-bottom:10px}.edu ul{margin:0;padding-left:18px;color:#c9d3dd}.edu li{margin-bottom:6px}
 
 /* contact */
-.contact{background:#0b0b0b;color:#f2f2f2;border-bottom:0}
-.contact h2{font-size:clamp(34px,5vw,56px);max-width:16ch}
-.contact .mute{color:#a8a8a8}
-.contact .btn{border-color:#f2f2f2}
-.contact .btn.solid{background:var(--mint);border-color:var(--mint);color:#0b0b0b}
-.mail{font:700 clamp(20px,3vw,28px) "Space Grotesk",sans-serif;margin:6px 0 4px}.mail a{text-decoration-color:var(--mint);text-underline-offset:6px}
-.note{font-size:13px;color:#a8a8a8;margin-top:22px}
-footer{background:#0b0b0b;color:#8a8a8a;font-size:14px;padding:22px 0;border-top:1px solid #262626}
-
-.intro{margin:-12px 0 32px}
-.about .big{font:500 clamp(20px,2.4vw,26px)/1.35 "Space Grotesk",sans-serif;margin-bottom:22px}
-.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
-.case{background:var(--card);border-radius:16px;padding:26px;display:flex;flex-direction:column}
-.case h3{font-size:22px;margin-bottom:14px}
-dl{margin:0 0 16px}dt{font-weight:600;font-size:14px;margin-top:10px}dd{margin:2px 0 0;color:var(--mute);font-size:15px}
-.case .tags{margin:0 0 18px}
-.res{margin-top:auto;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:14px}
-.res span{font:700 17px "Space Grotesk",sans-serif}
-.res span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mint);margin-right:10px;outline:1.5px solid var(--ink)}
-.proj h2{margin-bottom:28px}
-.pj{background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,36px);margin-top:24px}
-.pj .mute{color:var(--mute);opacity:1}
-.pjhead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
-.pjhead h3{font-size:clamp(24px,3vw,30px)}.pjhead p{margin:6px 0 0;font-size:14px}
-.pj .step{background:var(--field);color:var(--fieldink)}.pj .step small{color:inherit;opacity:.8}
-.pj .tags li{border-color:var(--ink)}
-.pjgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:10px}
-@media(max-width:860px){.pjgrid{grid-template-columns:minmax(0,1fr)}}
-h4{font:700 16px "Space Grotesk",sans-serif;margin:18px 0 10px}
-.dm li{margin-bottom:8px}.dm b{display:block}
-.counts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;align-content:start}
-.counts div{border:1px solid var(--line);border-radius:10px;padding:12px}
-.counts b{display:block;font:700 28px/1 "Space Grotesk",sans-serif}.counts span{font-size:13px;color:var(--mute)}
-pre{background:#0b0b0b;color:#e8e8e8;border-radius:12px;padding:18px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0;overflow-x:auto}
-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
-.cap{font-size:14px;color:var(--mute);margin-top:10px}
-.btn.gh{border-color:var(--ink);min-height:44px;font-size:15px}
-table.sm{border-collapse:collapse;width:100%;max-width:860px;font-size:15px}
-.sm th,.sm td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line)}
-.sm th{font-size:14px;color:var(--mute);font-weight:600}.sm td:first-child{font-weight:500}
-.y{color:light-dark(#0b0b0b,var(--mint));text-shadow:0 0 0 currentColor}
-.sm td:not(:first-child){width:24%;white-space:nowrap}
-.cd{color:var(--ink)!important;margin-top:8px!important;font-size:15px!important}
-.eduwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:48px}
-.eduwrap h3{margin-bottom:12px}
-@media(max-width:760px){.eduwrap{grid-template-columns:minmax(0,1fr)}}
-.grp{font-size:20px;margin:36px 0 16px}.grp:first-of-type{margin-top:8px}
-.numcap{font-size:13px;color:var(--mute);margin:-8px auto 14px;max-width:1240px}
+.contact{text-align:center;background:radial-gradient(600px 300px at 50% 0%,rgba(45,212,191,.16),transparent 70%)}
+.contact h2{font-size:clamp(34px,5vw,56px);max-width:16ch;margin:0 auto 14px}
+.contact p{margin:0 auto 24px}
+.mail{font:500 clamp(16px,2.6vw,22px) "JetBrains Mono",monospace;display:inline-block;margin-bottom:26px;text-decoration-color:var(--acc);text-underline-offset:6px}
+.contact .btns{justify-content:center}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--mute)}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </style>
 </head>
 <body>
 
 <header><div class="w">
-  <a class="logo" href="#top">Kamalesh K B</a>
-  <nav aria-label="Sections">
-    <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
-  </nav>
+  <a class="logo" href="#top"><b>~/</b>kamalesh-kb</a>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
-<div class="hero">
-  <div class="txt">
-    <h1>Kamalesh K B</h1>
-    <p class="role">ServiceNow Developer · ITSM, Service Catalog &amp; Service Portal</p>
-    <p class="lede">I build ServiceNow solutions for a US healthcare client: Service Catalog items from the request form through to fulfilment, Service Portal dashboards where fulfillers do their whole job without opening the platform, and Collaborative Work Management (CWM). Before that I worked on ITOM Event Management, and kept a telecom client's order pipeline running, resolving 1,000+ order fallouts.</p>
+<div class="hero"><div class="w top">
+  <div>
+    <span class="pill">ServiceNow Developer · CSA · CIS-DF</span>
+    <p class="name">Kamalesh K B · Chennai, India</p>
+    <h1>I build <span class="grad">ServiceNow</span> that people actually use.</h1>
+    <p class="lede">Service Catalog items from form to fulfilment, Service Portal dashboards for about 30 fulfillers, and CWM, for a US healthcare client. Before that: ITOM Event Management, and 1,000+ telecom order fallouts resolved.</p>
     <div class="btns">
-      <a class="btn solid" href="https://www.linkedin.com/in/kamalesh12" rel="noopener">LinkedIn</a>
-      <a class="btn" href="resume.pdf" rel="noopener">Resume (PDF)</a>
+      <a class="btn pri" href="resume.pdf" rel="noopener">Resume (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/kamalesh12" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Kamalesh-02" rel="noopener">GitHub</a>
     </div>
-    <div class="meta"><span>Chennai, India</span><span>Open to Bangalore, Hyderabad, Pune, Kerala, remote and UAE</span><span>CSA · CIS-Data Foundations</span></div>
+    <div class="meta"><span>Open to Bangalore, Hyderabad, Pune, Kerala, remote and UAE</span></div>
   </div>
-  <div class="pic" aria-hidden="true">
-    <svg viewBox="0 0 520 460" fill="none" stroke="currentColor" stroke-width="2.5" font-family="Space Grotesk, sans-serif">
-      <text x="26" y="46" font-size="15" font-weight="700" fill="currentColor" stroke="none">Service Catalog, form to fulfilment</text>
-      <rect x="26" y="68" width="140" height="100" rx="12" style="fill:var(--bg)"/>
-      <rect x="196" y="68" width="140" height="100" rx="12" style="fill:var(--bg)"/>
-      <rect x="366" y="68" width="128" height="100" rx="12" style="fill:var(--bg)"/>
-      <path d="M166 118h24m-8-7 8 7-8 7M336 118h24m-8-7 8 7-8 7"/>
-      <g stroke-width="2" style="stroke:var(--ink)">
-        <path d="M42 118h108M42 136h108M42 154h64" stroke-opacity=".35"/>
-        <circle cx="226" cy="132" r="7"/><circle cx="266" cy="148" r="7"/><circle cx="306" cy="132" r="7"/>
-        <path d="M233 136l26 9M273 145l26-9" stroke-opacity=".6"/>
-        <rect x="382" y="128" width="96" height="26" rx="6" stroke-opacity=".6"/>
-      </g>
-      <g font-size="14" font-weight="700" stroke="none" style="fill:var(--ink)">
-        <text x="42" y="96">Catalog form</text><text x="212" y="96">Approval</text><text x="382" y="96">Task created</text>
-        <text x="392" y="146" font-size="11" font-weight="500">Fulfilment task</text>
-      </g>
-      <path d="M430 168v34m-7-8 7 8 7-8"/>
-      <rect x="26" y="206" width="468" height="178" rx="14" fill="#0b0b0b" stroke="#0b0b0b"/>
-      <text x="46" y="236" font-size="15" font-weight="700" fill="#b8f5d0" stroke="none">Fulfiller portal · Service Portal</text>
-      <g stroke="#b8f5d0" stroke-width="1.5">
-        <rect x="46" y="252" width="206" height="114" rx="10"/>
-        <rect x="268" y="252" width="206" height="114" rx="10"/>
-      </g>
-      <g fill="#b8f5d0" stroke="none" font-size="12" font-weight="700">
-        <text x="60" y="274">Dashboard 1</text><text x="282" y="274">Dashboard 2</text>
-        <rect x="60" y="288" width="150" height="8" rx="4" opacity=".9"/><rect x="60" y="306" width="118" height="8" rx="4" opacity=".7"/><rect x="60" y="324" width="170" height="8" rx="4" opacity=".5"/><rect x="60" y="342" width="90" height="8" rx="4" opacity=".35"/>
-        <rect x="290" y="326" width="22" height="26" rx="3"/><rect x="322" y="306" width="22" height="46" rx="3"/><rect x="354" y="292" width="22" height="60" rx="3"/><rect x="386" y="314" width="22" height="38" rx="3"/><rect x="418" y="300" width="22" height="52" rx="3"/>
-      </g>
-      <circle cx="40" cy="422" r="14" style="fill:var(--bg)"/>
-      <path d="M33 422l5 5 9-10"/>
-      <text x="64" y="427" font-size="15" font-weight="700" fill="currentColor" stroke="none">Fulfilled in the portal, no platform UI needed</text>
-    </svg>
+  <div>
+    <div class="glass mock" aria-label="Sketch of the fulfiller portal">
+      <div class="mbar"><i></i><i></i><i></i><span>service portal · fulfiller view</span></div>
+      <div class="mbody">
+        <div class="panel"><h4>Dashboard 1</h4><div id="rows"></div></div>
+        <div class="panel"><h4>Dashboard 2</h4><div class="bars"><div style="height:40%"></div><div style="height:70%"></div><div style="height:95%"></div><div style="height:55%"></div><div style="height:80%"></div></div></div>
+        <div class="mflow"><b>Catalog form</b>→<b>Approval</b>→<b>Fulfilment task</b>→<b>Done</b></div>
+      </div>
+    </div>
+    <p class="mcap">Sketch of the idea: two Service Portal dashboards where fulfillers finish requests without the platform UI.</p>
   </div>
 </div>
-
-<div class="nums"><div class="w" id="nums"></div><p class="w numcap">Figures from my telecom engagement.</p></div>
+<div class="w"><div class="stats" id="stats"></div></div>
+</div>
 
 <section id="about"><div class="w two">
-  <div class="side"><h2>About</h2></div>
+  <div><span class="kick">// about</span><h2>About</h2></div>
   <div class="about">
     <p class="big">I'm a ServiceNow developer at CubeSimple in Chennai. My work has moved from keeping a live platform healthy to building new things on it.</p>
     <p>I joined CubeSimple in June 2025 as an Analyst Trainee, was promoted to Analyst in December 2025, and now work as a ServiceNow Developer. Since October 2026 I've been on development work for a US healthcare client. I've built 8 Service Catalog items end to end so far, with 8 more planned, using Flow Designer, Client Scripts, Business Rules and Variable Sets. I built two Service Portal dashboards from widgets so that about 30 fulfillers work their tasks in the portal instead of the platform UI. I also customise Collaborative Work Management (CWM) to the client's requirements.</p>
@@ -221,36 +216,38 @@ table.sm{border-collapse:collapse;width:100%;max-width:860px;font-size:15px}
 </div></section>
 
 <section id="work"><div class="w">
+  <span class="kick">// work</span>
   <h2>What I build and fix</h2>
-  <h3 class="grp">Now: development for a healthcare client, since Oct 2026</h3>
-  <div class="cases" id="casesNow"></div>
-  <h3 class="grp">Earlier: production support for a telecom client, Jun 2025 – May 2026</h3>
-  <div class="cases" id="cases"></div>
+  <p class="sub">Client names are left out. The work and the numbers are mine.</p>
+  <p class="grp">Development for a healthcare client <span>Oct 2026 – now</span></p>
+  <div class="cards" id="casesNow"></div>
+  <p class="grp old">Production support for a telecom client <span>Jun 2025 – May 2026</span></p>
+  <div class="cards" id="cases"></div>
 </div></section>
 
 <section id="experience"><div class="w two">
   <div class="side">
-    <h2>Experience</h2>
-    <p class="mute">CubeSimple, Chennai<br>Jun 2025 – Present<br>Analyst Trainee, then Analyst from Dec 2025, now ServiceNow Developer</p>
-    <p class="mute">Client engagements, newest first.</p>
+    <span class="kick">// experience</span><h2>Experience</h2>
+    <p class="mute">CubeSimple, Chennai · Jun 2025 – Present<br>Analyst Trainee, then Analyst from Dec 2025, now ServiceNow Developer.</p>
   </div>
-  <div id="jobs"></div>
+  <div class="tl" id="jobs"></div>
 </div></section>
 
 <section id="projects" class="proj"><div class="w">
-  <h2>Projects</h2>
-  <p class="mute intro">Scoped applications I built on my ServiceNow Personal Developer Instance. Both are committed to GitHub through ServiceNow source control, so the counts below come straight from the code.</p>
+  <span class="kick">// projects</span>
+  <h2>Apps I've built on my own instance</h2>
+  <p class="sub">Scoped applications on my ServiceNow Personal Developer Instance, committed to GitHub through ServiceNow source control. The counts below come straight from the code.</p>
 
-  <article class="pj">
+  <article class="glass pj">
     <div class="pjhead">
       <div><h3>Leave Management System</h3><p class="mute">Scoped app <code>x_1514214_lms</code> · last committed Nov 2024</p></div>
-      <a class="btn gh" href="https://github.com/Kamalesh-02/Leave-Management-System-ServiceNow-Developer-Instance" rel="noopener">View code on GitHub</a>
+      <a class="btn" href="https://github.com/Kamalesh-02/Leave-Management-System-ServiceNow-Developer-Instance" rel="noopener">View code on GitHub ↗</a>
     </div>
-    <p>Employees request leave, managers approve it in a Flow Designer flow, and balances update automatically. A new user gets a leave bucket the moment their record is created, with the allowance worked out from their country's leave policy and prorated by the month they joined.</p>
+    <p class="mute">Employees request leave, managers approve it in a Flow Designer flow, and balances update automatically. A new user gets a leave bucket the moment their record is created, with the allowance worked out from their country's leave policy and prorated by the month they joined.</p>
     <div class="flow" aria-label="How a leave request flows">
-      <div class="step">New employee<small>Business Rule on sys_user reads the country's Leave Calculator and creates a prorated leave bucket</small></div><span class="arrow">→</span>
-      <div class="step">Request<small>Client Scripts call a GlideAjax Script Include to show balance and work out duration</small></div><span class="arrow">→</span>
-      <div class="step">Approve<small>"LMS Flow" in Flow Designer routes the request for approval</small></div><span class="arrow">→</span>
+      <div class="step">New employee<small>Business Rule on sys_user reads the country's Leave Calculator and creates a prorated leave bucket</small></div>
+      <div class="step">Request<small>Client Scripts call a GlideAjax Script Include to show balance and work out duration</small></div>
+      <div class="step">Approve<small>"LMS Flow" in Flow Designer routes the request for approval</small></div>
       <div class="step">Update balance<small>Async Business Rule deducts the days and adds them to Taken</small></div>
     </div>
     <div class="pjgrid">
@@ -269,101 +266,114 @@ table.sm{border-collapse:collapse;width:100%;max-width:860px;font-size:15px}
       </div>
       <div>
         <h4>From the code: Script Include <code>lmsAjax</code></h4>
-        <pre><code>var lmsAjax = Class.create();
-lmsAjax.prototype = Object.extendsObject(
+<pre><code><span class="k">var</span> lmsAjax = Class.<span class="f">create</span>();
+lmsAjax.prototype = Object.<span class="f">extendsObject</span>(
   global.AbstractAjaxProcessor, {
 
-  getLeaveBucket: function() {
-    var gr = new GlideRecord('x_1514214_lms_leave_bucket');
-    gr.addQuery('employee', this.getParameter('sysparm_user'));
-    gr.addQuery('leave_type', this.getParameter('sysparm_leavetype'));
-    gr.query();
-    if (gr.next()) {
-      var leaveDetails = {};
-      leaveDetails.accrued = '' + gr.accrued;
-      leaveDetails.balance = '' + gr.balance;
-      leaveDetails.taken   = '' + gr.taken;
-      return JSON.stringify(leaveDetails);
+  <span class="f">getLeaveBucket</span>: <span class="k">function</span>() {
+    <span class="k">var</span> gr = <span class="k">new</span> <span class="f">GlideRecord</span>(<span class="s">'x_1514214_lms_leave_bucket'</span>);
+    gr.<span class="f">addQuery</span>(<span class="s">'employee'</span>, <span class="k">this</span>.<span class="f">getParameter</span>(<span class="s">'sysparm_user'</span>));
+    gr.<span class="f">addQuery</span>(<span class="s">'leave_type'</span>, <span class="k">this</span>.<span class="f">getParameter</span>(<span class="s">'sysparm_leavetype'</span>));
+    gr.<span class="f">query</span>();
+    <span class="k">if</span> (gr.<span class="f">next</span>()) {
+      <span class="k">var</span> leaveDetails = {};
+      leaveDetails.accrued = <span class="s">''</span> + gr.accrued;
+      leaveDetails.balance = <span class="s">''</span> + gr.balance;
+      leaveDetails.taken   = <span class="s">''</span> + gr.taken;
+      <span class="k">return</span> JSON.<span class="f">stringify</span>(leaveDetails);
     }
   },
 
-  type: 'lmsAjax'
+  type: <span class="s">'lmsAjax'</span>
 });</code></pre>
         <p class="cap">Called from an onChange Client Script, so the form shows the employee's accrued, taken and remaining leave as soon as they pick a leave type.</p>
       </div>
     </div>
   </article>
 
-  <article class="pj">
+  <article class="glass pj">
     <div class="pjhead">
       <div><h3>Rotten Potatoes: game review app</h3><p class="mute">Scoped app <code>x_1514214_rp</code> · last committed Sep 2024</p></div>
-      <a class="btn gh" href="https://github.com/Kamalesh-02/Rotten-Potatoes-ServiceNow-Developer-Instance" rel="noopener">View code on GitHub</a>
+      <a class="btn" href="https://github.com/Kamalesh-02/Rotten-Potatoes-ServiceNow-Developer-Instance" rel="noopener">View code on GitHub ↗</a>
     </div>
-    <p>A catalogue of video games where users post star-rated reviews that go through approval. I built it to practise loading data from outside the platform with Import Sets and Transform Maps.</p>
+    <p class="mute">A catalogue of video games where users post star-rated reviews that go through approval. I built it to practise loading data from outside the platform with Import Sets and Transform Maps.</p>
     <div class="pjgrid">
-      <div>
-        <ul>
-          <li>Games data loaded from an Excel file through an Import Set and the "Game Transform" map, plus a second "Inbound Demo Integration" staging table and map.</li>
-          <li>A before Business Rule marks a game as Released once its release date has passed.</li>
-          <li>An "Add Self" UI Action fills in the reviewer with one click, and a UI Policy locks a review once it's approved.</li>
-          <li>A related list shows every review on its game, and a bar report counts reviews per user.</li>
-        </ul>
-      </div>
+      <ul>
+        <li>Games data loaded from an Excel file through an Import Set and the "Game Transform" map, plus a second "Inbound Demo Integration" staging table and map.</li>
+        <li>A before Business Rule marks a game as Released once its release date has passed.</li>
+        <li>An "Add Self" UI Action fills in the reviewer with one click, and a UI Policy locks a review once it's approved.</li>
+        <li>A related list shows every review on its game, and a bar report counts reviews per user.</li>
+      </ul>
       <div class="counts" id="rpCounts"></div>
     </div>
   </article>
 </div></section>
 
 <section id="skills"><div class="w">
+  <span class="kick">// skills</span>
   <h2>Skills, and where I've used them</h2>
-  <div class="scroll"><table class="sm" id="sm"></table></div>
-  <p class="cap mute">Also: Python, SQL and HTML, plus GitHub, Figma and IBM Cloud.</p>
+  <p class="sub">Also: Python, SQL and HTML, plus GitHub, Figma and IBM Cloud.</p>
+  <div class="glass scroll"><table id="sm"></table></div>
 </div></section>
 
 <section id="certifications"><div class="w">
-  <h2>Certifications</h2>
+  <span class="kick">// certifications</span>
+  <h2>Certifications and education</h2>
+  <p class="sub">ServiceNow certified, with a B.Tech in IT.</p>
   <div class="certs" id="certs"></div>
-  <div class="eduwrap">
-    <div>
-      <h3>Education</h3>
-      <p><b>B.Tech, Information Technology</b><br><span class="mute">B.S. Abdur Rahman Crescent Institute of Science &amp; Technology, Chennai · 2020 – 2024 · CGPA 8.27/10</span></p>
-    </div>
-    <div>
-      <h3>Achievements</h3>
-      <ul>
-        <li>1st prize, Mock Science Parliament debate competition hosted by GUVI</li>
-        <li>Event lead for "Tech Quest", a technical treasure hunt at the ICON'24 IT symposium</li>
-        <li>3rd place, inter-college paper presentation on cybersecurity attacks on the healthcare sector</li>
-      </ul>
-    </div>
+  <div class="edu">
+    <div class="glass"><h3>B.Tech, Information Technology</h3><p class="mute" style="margin:0">B.S. Abdur Rahman Crescent Institute of Science &amp; Technology, Chennai<br>2020 – 2024 · CGPA 8.27/10</p></div>
+    <div class="glass"><h3>Achievements</h3><ul>
+      <li>1st prize, Mock Science Parliament debate competition hosted by GUVI</li>
+      <li>Event lead for "Tech Quest", a technical treasure hunt at the ICON'24 IT symposium</li>
+      <li>3rd place, inter-college paper presentation on cybersecurity attacks on the healthcare sector</li>
+    </ul></div>
   </div>
 </div></section>
 
 <section id="contact" class="contact"><div class="w">
-  <h2>Hiring a ServiceNow developer?</h2>
+  <span class="kick">// contact</span>
+  <h2>Hiring a <span class="grad">ServiceNow developer?</span></h2>
   <p class="mute">I'm looking for a ServiceNow Developer role in India (Chennai, Bangalore, Hyderabad, Pune, Kerala or remote) or the UAE. Email me or message me on LinkedIn.</p>
-  <p class="mail"><a href="mailto:Kamalesh.Tech.IT@gmail.com">Kamalesh.Tech.IT@gmail.com</a></p>
+  <a class="mail" href="mailto:Kamalesh.Tech.IT@gmail.com">Kamalesh.Tech.IT@gmail.com</a>
   <div class="btns">
-    <a class="btn solid" href="https://www.linkedin.com/in/kamalesh12" rel="noopener">LinkedIn</a>
+    <a class="btn pri" href="https://www.linkedin.com/in/kamalesh12" rel="noopener">LinkedIn</a>
     <a class="btn" href="https://github.com/Kamalesh-02" rel="noopener">GitHub</a>
     <a class="btn" href="resume.pdf" rel="noopener">Resume (PDF)</a>
   </div>
 </div></section>
 </main>
 
-<footer><div class="w">© 2026 Kamalesh K B · ServiceNow Developer, Chennai</div></footer>
+<footer><div class="w"><span>© 2026 Kamalesh K B</span><span class="mono">ServiceNow Developer · Chennai</span></div></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const nums=[
-  ['1,000+','TSM order fallouts resolved'],
-  ['60%','fewer recurring fallouts'],
-  ['40%','less triage time for the support team'],
-  ['2,000+','Incident, Problem and Change tickets resolved']
-];
-$('nums').innerHTML=nums.map(([b,s])=>`<div class="num"><b>${b}</b><span>${s}</span></div>`).join('');
+$('rows').innerHTML=[['#2dd4bf',90],['#60a5fa',70],['#fbbf24',82],['#2dd4bf',55],['#f87171',64]].map(([c,w])=>`<div class="row"><span class="d" style="background:${c}"></span><span class="l" style="width:${w}%"></span></div>`).join('');
 
+const stats=[['8','Service Catalog items built, 8 more planned'],['~30','fulfillers working in my portal dashboards'],['1,000+','telecom order fallouts resolved'],['60%','fewer recurring fallouts']];
+$('stats').innerHTML=stats.map(([b,s])=>`<div class="glass stat"><b>${b}</b><span>${s}</span></div>`).join('');
+
+const card=c=>`<article class="glass case"><h3>${c.t}</h3>
+  <dl><dt>${c.pl||'problem'}</dt><dd>${c.p}</dd><dt>what I do</dt><dd>${c.a}</dd></dl>
+  <ul class="chips">${c.u.map(x=>`<li>${x}</li>`).join('')}</ul>
+  ${c.r?`<div class="res">${c.r.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</article>`;
+const casesNow=[
+  {t:'Service Catalog, form to fulfilment',pl:'the need',
+   p:'Requests need a clear form for the requester and a clean path through approval to the team that does the work.',
+   a:'Build catalog items end to end: the request form, Variable Sets, Client Scripts on the form, Business Rules, and Flow Designer flows that run approval and fulfilment.',
+   u:['Service Catalog','Flow Designer','Variable Sets','Client Scripts','Business Rules'],
+   r:['8 catalog items built','8 more in the pipeline']},
+  {t:'Fulfiller dashboards in Service Portal',pl:'the need',
+   p:'Fulfillers had to switch into the platform UI to work their tasks.',
+   a:'Built two fulfiller dashboards from Service Portal widgets. Fulfillers see and complete their work in the portal itself, so they never need the platform UI.',
+   u:['Service Portal','Widgets','Fulfilment','UX'],
+   r:['About 30 fulfillers use them','Faster fulfilment']},
+  {t:'Collaborative Work Management',pl:'the need',
+   p:'The client’s teams plan and track work together on the platform, in their own way.',
+   a:'Customise ServiceNow CWM to the client’s requirements.',
+   u:['CWM','ITSM']}
+];
 const cases=[
   {t:'Order fallouts in TSM',
    p:'An order stops partway through its lifecycle and never completes, so the customer’s service never goes live.',
@@ -373,44 +383,22 @@ const cases=[
   {t:'P1/P2 incident bridges',
    p:'A high-priority outage hits a business-critical service and the client needs answers on the call, not after it.',
    a:'Join the bridge as the client’s technical point of contact. Pull in developers and functional teams, give real-time updates in plain language, and push the fix through. Afterwards, do root-cause analysis and build a permanent fix.',
-   u:['Incident','Problem','Root-cause analysis','Client communication'],
+   u:['Incident','Problem','RCA','Client comms'],
    r:['25+ bridges led','25% faster average resolution','35% fewer repeat incidents']},
   {t:'Integrations and support triage',
    p:'Orders depend on upstream and downstream systems, and new support engineers took too long to work out where a failure started.',
    a:'Validate the REST payloads moving in and out of each order stage to catch failures early. Write down every fallout pattern I fix as a runbook with clear troubleshooting steps, so the next person goes straight to the cause.',
-   u:['REST APIs','JSON','Runbooks','SLA monitoring'],
+   u:['REST APIs','JSON','Runbooks','SLA'],
    r:['SLA compliance above 95%','40% less triage time']}
 ];
-const casesNow=[
-  {t:'Service Catalog, form to fulfilment',
-   p:'Requests need a clear form for the requester and a clean path through approval to the team that does the work.',
-   a:'Build catalog items end to end: the request form, Variable Sets, Client Scripts on the form, Business Rules, and Flow Designer flows that run approval and fulfilment.',
-   u:['Service Catalog','Flow Designer','Variable Sets','Client Scripts','Business Rules'],
-   r:['8 catalog items built','8 more in the pipeline']},
-  {t:'Fulfiller dashboards in Service Portal',
-   p:'Fulfillers had to switch into the platform UI to work their tasks.',
-   a:'Built two fulfiller dashboards from Service Portal widgets. Fulfillers see and complete their work in the portal itself, so they never need the platform UI.',
-   u:['Service Portal','Widgets','Fulfilment','User experience'],
-   r:['About 30 fulfillers use them','Faster fulfilment']},
-  {t:'Collaborative Work Management',
-   p:'The client\u2019s teams plan and track work together on the platform, in their own way.',
-   a:'Customise ServiceNow CWM to the client\u2019s requirements.',
-   u:['CWM','ITSM']}
-];
-$('casesNow').innerHTML=casesNow.map(c=>`<article class="case"><h3>${c.t}</h3>
-  <dl><dt>The need</dt><dd>${c.p}</dd><dt>What I do</dt><dd>${c.a}</dd></dl>
-  <ul class="tags">${c.u.map(x=>`<li>${x}</li>`).join('')}</ul>${c.r?`<div class="res">${c.r.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</article>`).join('');
-
-$('cases').innerHTML=cases.map((c,i)=>`<article class="case"><h3>${c.t}</h3>
-  <dl><dt>Problem</dt><dd>${c.p}</dd><dt>What I do</dt><dd>${c.a}</dd></dl>
-  <ul class="tags">${c.u.map(x=>`<li>${x}</li>`).join('')}</ul>
-  <div class="res">${c.r.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+$('casesNow').innerHTML=casesNow.map(card).join('');
+$('cases').innerHTML=cases.map(card).join('');
 
 const jobs=[
   {t:'ServiceNow development',c:'US healthcare client',when:'Oct 2026 – Present',items:[
     'Built <strong>8 Service Catalog items</strong> end to end, from request form to fulfilment, with 8 more planned. Used Flow Designer, Client Scripts, Business Rules and Variable Sets.',
     'Built two fulfiller dashboards from Service Portal widgets, used by <strong>about 30 fulfillers</strong>, who now complete their tasks in the portal instead of the platform UI.',
-    'Customised Collaborative Work Management (CWM) to the client\u2019s requirements.'
+    'Customised Collaborative Work Management (CWM) to the client’s requirements.'
   ]},
   {t:'ITOM Event Management',c:'Global data-centre client',when:'May 2026 – Sep 2026',items:[
     'Analysed and developed event handling: event rules, event correlation, alert correlation and alert management rules (AMR).',
@@ -427,35 +415,36 @@ const jobs=[
     'Ran data imports (Import Sets, Transform Maps), user, group and role administration and Update Set migrations across instances with zero rollbacks.'
   ]}
 ];
-$('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.when}</div><div><h3>${j.t}</h3><p class="co">${j.c}</p><ul>${j.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`).join('');
+$('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.when}</div><h3>${j.t}</h3><p class="co">${j.c}</p><ul>${j.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
 
 const dm=[
-  ['Leave Calculator','leave policy per country: leave type, days per year, yearly or monthly assignment, start and end month'],
-  ['Leave Bucket','one per employee and leave type: accrued, taken, balance, last year’s balance'],
-  ['Leave Request','requester, leave type, start and end date, half day, duration, status, approval, comments']
+  ['leave_calculator','Leave policy per country: leave type, days per year, yearly or monthly assignment, start and end month'],
+  ['leave_bucket','One per employee and leave type: accrued, taken, balance, last year’s balance'],
+  ['leave_request','Requester, leave type, start and end date, half day, duration, status, approval, comments']
 ];
-$('dm').innerHTML=dm.map(([t,d])=>`<li><b>${t}</b> ${d}</li>`).join('');
+$('dm').innerHTML=dm.map(([t,d])=>`<li><b>${t}</b><span class="mute">${d}</span></li>`).join('');
 
 const cnt=(el,a)=>$(el).innerHTML=a.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
 cnt('lmsCounts',[[3,'custom tables'],[2,'Business Rules'],[3,'Client Scripts'],[1,'Script Include (GlideAjax)'],[1,'Flow Designer flow'],[2,'UI Policies'],[13,'ACLs'],[2,'roles']]);
 cnt('rpCounts',[[4,'custom tables'],[2,'Transform Maps'],[1,'Business Rule'],[1,'UI Action'],[2,'UI Policies'],[8,'ACLs'],[1,'report'],[1,'related list']]);
 
-const Y='●';
 const sm=[
+  ['Service Catalog, form to fulfilment',1,0],['Service Portal widgets (fulfiller dashboards)',1,0],['Collaborative Work Management (CWM)',1,0],
   ['Business Rules',1,1],['Client Scripts and UI Policies',1,1],['Script Includes, GlideAjax',1,1],['GlideRecord scripting',1,1],
   ['Flow Designer and workflows',1,1],['Variable Sets',1,0],['ACLs and roles',1,1],['Import Sets, Transform Maps',1,1],['Scoped app development',0,1],
-  ['Service Portal widgets (fulfiller dashboards)',1,0],['Service Catalog, form to fulfilment',1,0],['Collaborative Work Management (CWM)',1,0],['ITOM Event Management',1,0,'At work (May–Sep 2026)'],['REST and SOAP integrations',1,0],['TSM and Order Management',1,0],['ITSM: Incident, Problem, Change',1,0],
+  ['ITOM Event Management',1,0],['REST and SOAP integrations',1,0],['TSM and Order Management',1,0],['ITSM: Incident, Problem, Change',1,0],
   ['CMDB and CSDM',0,0,'Certified (CIS-DF)'],['Update Sets and migrations',1,0]
 ];
-$('sm').innerHTML='<thead><tr><th>Skill</th><th>At work</th><th>In my apps</th></tr></thead><tbody>'+
-  sm.map(([s,w,p,n])=>`<tr><td>${s}</td><td>${n?n:(w?'<span class="y">'+Y+'</span> Yes':'<span class="mute">–</span>')}</td><td>${n?'':(p?'<span class="y">'+Y+'</span> Yes':'<span class="mute">–</span>')}</td></tr>`).join('')+'</tbody>';
+const yes='<span class="y">● Yes</span>',no='<span class="n">—</span>';
+$('sm').innerHTML='<thead><tr><th>skill</th><th>at work</th><th>in my apps</th></tr></thead><tbody>'+
+  sm.map(([s,w,p,n])=>`<tr><td>${s}</td><td>${n?'<span class="y">'+n+'</span>':(w?yes:no)}</td><td>${n?no:(p?yes:no)}</td></tr>`).join('')+'</tbody>';
 
 const certs=[
   ['CSA','Certified System Administrator','ServiceNow · Sep 2026','Platform configuration, users and roles, data, security, Service Catalog and core ITSM administration.'],
   ['CIS','Certified Implementation Specialist – Data Foundations','ServiceNow · Sep 2026','CMDB and the Common Service Data Model (CSDM): how configuration and service data should be structured.'],
   ['FD','Micro-Certification – Flow Designer','ServiceNow','Building no-code and low-code automation with flows, actions and approvals.']
 ];
-$('certs').innerHTML=certs.map(([a,t,p,d])=>`<div class="cert"><div class="badge">${a}</div><div><h3>${t}</h3><p>${p}</p><p class="cd">${d}</p></div></div>`).join('');
+$('certs').innerHTML=certs.map(([a,t,p,d])=>`<div class="glass cert"><div class="badge">${a}</div><div><h3>${t}</h3><p>${p}</p><p class="cd">${d}</p></div></div>`).join('');
 }
 </script>
 </body>
