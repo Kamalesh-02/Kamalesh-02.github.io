@@ -165,7 +165,7 @@ table.sm{border-collapse:collapse;width:100%;max-width:860px;font-size:15px}
   <div class="txt">
     <h1>Kamalesh K B</h1>
     <p class="role">ServiceNow Developer · ITSM, Service Catalog &amp; Service Portal</p>
-    <p class="lede">I build ServiceNow solutions for a US healthcare client: Service Catalog items from the request form through to fulfilment, Service Portal dashboards where fulfillers do their whole job without opening the platform, and Collaborative Work Management (CWM). Before that I kept a telecom client's order pipeline running, resolving 1,000+ order fallouts.</p>
+    <p class="lede">I build ServiceNow solutions for a US healthcare client: Service Catalog items from the request form through to fulfilment, Service Portal dashboards where fulfillers do their whole job without opening the platform, and Collaborative Work Management (CWM). Before that I worked on ITOM Event Management, and kept a telecom client's order pipeline running, resolving 1,000+ order fallouts.</p>
     <div class="btns">
       <a class="btn solid" href="https://www.linkedin.com/in/kamalesh12" rel="noopener">LinkedIn</a>
       <a class="btn" href="resume.pdf" rel="noopener">Resume (PDF)</a>
@@ -214,24 +214,24 @@ table.sm{border-collapse:collapse;width:100%;max-width:860px;font-size:15px}
   <div class="side"><h2>About</h2></div>
   <div class="about">
     <p class="big">I'm a ServiceNow developer at CubeSimple in Chennai. My work has moved from keeping a live platform healthy to building new things on it.</p>
-    <p>I joined CubeSimple in June 2025 as an Analyst Trainee and was promoted to Analyst in December 2025. Today I'm on development work for a US healthcare client. I build Service Catalog items end to end, from the request form to fulfilment, and I built two Service Portal dashboards so fulfillers can work their tasks in the portal instead of the platform UI. I also work on Collaborative Work Management (CWM).</p>
-    <p>Before that I spent a month on ITOM Event Management for a global data-centre client. Earlier still, I supported a US telecom client's TSM and Order Management. There I debugged Business Rules, Script Includes and REST integrations behind 1,000+ order fallouts and led P1/P2 incident bridges.</p>
+    <p>I joined CubeSimple in June 2025 as an Analyst Trainee, was promoted to Analyst in December 2025, and now work as a ServiceNow Developer. Since October 2026 I've been on development work for a US healthcare client. I've built 8 Service Catalog items end to end so far, with 8 more planned, using Flow Designer, Client Scripts, Business Rules and Variable Sets. I built two Service Portal dashboards from widgets so that about 30 fulfillers work their tasks in the portal instead of the platform UI. I also customise Collaborative Work Management (CWM) to the client's requirements.</p>
+    <p>From May to September 2026 I worked on ITOM Event Management for a global data-centre client: event rules, event and alert correlation, alert management rules and the Event → Alert → Incident flow. From June 2025 to May 2026 I supported a US telecom client's TSM and Order Management. There I debugged Business Rules, Script Includes and REST integrations behind 1,000+ order fallouts and led P1/P2 incident bridges.</p>
     <p>Outside work, I build scoped apps on my own Personal Developer Instance. Two of them are below, with their source on GitHub. I hold a B.Tech in Information Technology (CGPA 8.27) and I'm certified as a ServiceNow CSA and CIS-Data Foundations.</p>
   </div>
 </div></section>
 
 <section id="work"><div class="w">
   <h2>What I build and fix</h2>
-  <h3 class="grp">Now: development for a healthcare client</h3>
+  <h3 class="grp">Now: development for a healthcare client, since Oct 2026</h3>
   <div class="cases" id="casesNow"></div>
-  <h3 class="grp">Earlier: production support for a telecom client</h3>
+  <h3 class="grp">Earlier: production support for a telecom client, Jun 2025 – May 2026</h3>
   <div class="cases" id="cases"></div>
 </div></section>
 
 <section id="experience"><div class="w two">
   <div class="side">
     <h2>Experience</h2>
-    <p class="mute">CubeSimple, Chennai<br>Analyst Trainee, ServiceNow · Jun 2025 – Dec 2025<br>Analyst, ServiceNow · Dec 2025 – Present</p>
+    <p class="mute">CubeSimple, Chennai<br>Jun 2025 – Present<br>Analyst Trainee, then Analyst from Dec 2025, now ServiceNow Developer</p>
     <p class="mute">Client engagements, newest first.</p>
   </div>
   <div id="jobs"></div>
@@ -384,20 +384,22 @@ const cases=[
 const casesNow=[
   {t:'Service Catalog, form to fulfilment',
    p:'Requests need a clear form for the requester and a clean path through approval to the team that does the work.',
-   a:'Build catalog items end to end: the request form and its variables, the logic behind it, approvals and the fulfilment tasks that follow.',
-   u:['Service Catalog','Catalog item forms','Approvals','Fulfilment']},
+   a:'Build catalog items end to end: the request form, Variable Sets, Client Scripts on the form, Business Rules, and Flow Designer flows that run approval and fulfilment.',
+   u:['Service Catalog','Flow Designer','Variable Sets','Client Scripts','Business Rules'],
+   r:['8 catalog items built','8 more in the pipeline']},
   {t:'Fulfiller dashboards in Service Portal',
    p:'Fulfillers had to switch into the platform UI to work their tasks.',
-   a:'Built two Service Portal dashboards where fulfillers see and complete their work in the portal itself, so they never need the platform UI.',
-   u:['Service Portal','Dashboards','Fulfilment','User experience']},
+   a:'Built two fulfiller dashboards from Service Portal widgets. Fulfillers see and complete their work in the portal itself, so they never need the platform UI.',
+   u:['Service Portal','Widgets','Fulfilment','User experience'],
+   r:['About 30 fulfillers use them','Faster fulfilment']},
   {t:'Collaborative Work Management',
-   p:'Teams need to plan and track work together on the platform.',
-   a:'Development work on ServiceNow CWM for the same client.',
+   p:'The client\u2019s teams plan and track work together on the platform, in their own way.',
+   a:'Customise ServiceNow CWM to the client\u2019s requirements.',
    u:['CWM','ITSM']}
 ];
 $('casesNow').innerHTML=casesNow.map(c=>`<article class="case"><h3>${c.t}</h3>
   <dl><dt>The need</dt><dd>${c.p}</dd><dt>What I do</dt><dd>${c.a}</dd></dl>
-  <ul class="tags">${c.u.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+  <ul class="tags">${c.u.map(x=>`<li>${x}</li>`).join('')}</ul>${c.r?`<div class="res">${c.r.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</article>`).join('');
 
 $('cases').innerHTML=cases.map((c,i)=>`<article class="case"><h3>${c.t}</h3>
   <dl><dt>Problem</dt><dd>${c.p}</dd><dt>What I do</dt><dd>${c.a}</dd></dl>
@@ -405,15 +407,16 @@ $('cases').innerHTML=cases.map((c,i)=>`<article class="case"><h3>${c.t}</h3>
   <div class="res">${c.r.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
 
 const jobs=[
-  {t:'ServiceNow development',c:'US healthcare client',when:'Current',items:[
-    'Building Service Catalog items end to end, from the request form through approval to fulfilment.',
-    'Built two Service Portal dashboards so fulfillers work their tasks in the portal rather than the platform UI.',
-    'Development on Collaborative Work Management (CWM).'
+  {t:'ServiceNow development',c:'US healthcare client',when:'Oct 2026 – Present',items:[
+    'Built <strong>8 Service Catalog items</strong> end to end, from request form to fulfilment, with 8 more planned. Used Flow Designer, Client Scripts, Business Rules and Variable Sets.',
+    'Built two fulfiller dashboards from Service Portal widgets, used by <strong>about 30 fulfillers</strong>, who now complete their tasks in the portal instead of the platform UI.',
+    'Customised Collaborative Work Management (CWM) to the client\u2019s requirements.'
   ]},
-  {t:'ITOM Event Management',c:'Global data-centre client',when:'1 month',items:[
-    'Short engagement on ITOM Event Management, working with events and alerts.'
+  {t:'ITOM Event Management',c:'Global data-centre client',when:'May 2026 – Sep 2026',items:[
+    'Analysed and developed event handling: event rules, event correlation, alert correlation and alert management rules (AMR).',
+    'Worked on the Event → Alert → Incident flow that turns monitoring events into actionable incidents.'
   ]},
-  {t:'TSM, Order Management and ITSM',c:'US telecom client',when:'Earlier',items:[
+  {t:'TSM, Order Management and ITSM',c:'US telecom client',when:'Jun 2025 – May 2026',items:[
     'Resolved <strong>1,000+ TSM order fallouts</strong> by debugging Business Rules, Script Includes and workflow failures, cutting recurring fallouts by <strong>60%</strong>.',
     'Built permanent fixes in custom workflows, Business Rules and API integrations after root-cause analysis, reducing repeat incidents by 35%.',
     'Led 25+ P1/P2 incident bridge calls as the client’s technical point of contact, cutting average resolution time by 25%.',
@@ -440,8 +443,8 @@ cnt('rpCounts',[[4,'custom tables'],[2,'Transform Maps'],[1,'Business Rule'],[1,
 const Y='●';
 const sm=[
   ['Business Rules',1,1],['Client Scripts and UI Policies',1,1],['Script Includes, GlideAjax',1,1],['GlideRecord scripting',1,1],
-  ['Flow Designer and workflows',1,1],['ACLs and roles',1,1],['Import Sets, Transform Maps',1,1],['Scoped app development',0,1],
-  ['Service Portal (fulfiller dashboards)',1,0],['Service Catalog, form to fulfilment',1,0],['Collaborative Work Management (CWM)',1,0],['ITOM Event Management',1,0,'1-month engagement'],['REST and SOAP integrations',1,0],['TSM and Order Management',1,0],['ITSM: Incident, Problem, Change',1,0],
+  ['Flow Designer and workflows',1,1],['Variable Sets',1,0],['ACLs and roles',1,1],['Import Sets, Transform Maps',1,1],['Scoped app development',0,1],
+  ['Service Portal widgets (fulfiller dashboards)',1,0],['Service Catalog, form to fulfilment',1,0],['Collaborative Work Management (CWM)',1,0],['ITOM Event Management',1,0,'At work (May–Sep 2026)'],['REST and SOAP integrations',1,0],['TSM and Order Management',1,0],['ITSM: Incident, Problem, Change',1,0],
   ['CMDB and CSDM',0,0,'Certified (CIS-DF)'],['Update Sets and migrations',1,0]
 ];
 $('sm').innerHTML='<thead><tr><th>Skill</th><th>At work</th><th>In my apps</th></tr></thead><tbody>'+
