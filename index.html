@@ -109,6 +109,44 @@ li strong{background:linear-gradient(transparent 55%,var(--mint) 55%);color:#0b0
 .mail{font:700 clamp(20px,3vw,28px) "Space Grotesk",sans-serif;margin:6px 0 4px}.mail a{text-decoration-color:var(--mint);text-underline-offset:6px}
 .note{font-size:13px;color:#a8a8a8;margin-top:22px}
 footer{background:#0b0b0b;color:#8a8a8a;font-size:14px;padding:22px 0;border-top:1px solid #262626}
+
+.intro{margin:-12px 0 32px}
+.about .big{font:500 clamp(20px,2.4vw,26px)/1.35 "Space Grotesk",sans-serif;margin-bottom:22px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.case{background:var(--card);border-radius:16px;padding:26px;display:flex;flex-direction:column}
+.case h3{font-size:22px;margin-bottom:14px}
+dl{margin:0 0 16px}dt{font-weight:600;font-size:14px;margin-top:10px}dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+.case .tags{margin:0 0 18px}
+.res{margin-top:auto;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+.res span{font:700 17px "Space Grotesk",sans-serif}
+.res span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mint);margin-right:10px;outline:1.5px solid var(--ink)}
+.proj h2{margin-bottom:28px}
+.pj{background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,36px);margin-top:24px}
+.pj .mute{color:var(--mute);opacity:1}
+.pjhead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.pjhead h3{font-size:clamp(24px,3vw,30px)}.pjhead p{margin:6px 0 0;font-size:14px}
+.pj .step{background:var(--field);color:var(--fieldink)}.pj .step small{color:inherit;opacity:.8}
+.pj .tags li{border-color:var(--ink)}
+.pjgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:10px}
+@media(max-width:860px){.pjgrid{grid-template-columns:minmax(0,1fr)}}
+h4{font:700 16px "Space Grotesk",sans-serif;margin:18px 0 10px}
+.dm li{margin-bottom:8px}.dm b{display:block}
+.counts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;align-content:start}
+.counts div{border:1px solid var(--line);border-radius:10px;padding:12px}
+.counts b{display:block;font:700 28px/1 "Space Grotesk",sans-serif}.counts span{font-size:13px;color:var(--mute)}
+pre{background:#0b0b0b;color:#e8e8e8;border-radius:12px;padding:18px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.cap{font-size:14px;color:var(--mute);margin-top:10px}
+.btn.gh{border-color:var(--ink);min-height:44px;font-size:15px}
+table.sm{border-collapse:collapse;width:100%;max-width:860px;font-size:15px}
+.sm th,.sm td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line)}
+.sm th{font-size:14px;color:var(--mute);font-weight:600}.sm td:first-child{font-weight:500}
+.y{color:light-dark(#0b0b0b,var(--mint));text-shadow:0 0 0 currentColor}
+.sm td:not(:first-child){width:24%;white-space:nowrap}
+.cd{color:var(--ink)!important;margin-top:8px!important;font-size:15px!important}
+.eduwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:48px}
+.eduwrap h3{margin-bottom:12px}
+@media(max-width:760px){.eduwrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -116,7 +154,7 @@ footer{background:#0b0b0b;color:#8a8a8a;font-size:14px;padding:22px 0;border-top
 <header><div class="w">
   <a class="logo" href="#top">Kamalesh K B</a>
   <nav aria-label="Sections">
-    <a href="#experience">Experience</a><a href="#project">Project</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
   </nav>
 </div></header>
 
@@ -179,6 +217,22 @@ footer{background:#0b0b0b;color:#8a8a8a;font-size:14px;padding:22px 0;border-top
 
 <div class="nums"><div class="w" id="nums"></div></div>
 
+<section id="about"><div class="w two">
+  <div class="side"><h2>About</h2></div>
+  <div class="about">
+    <p class="big">I'm a ServiceNow developer who spends most days inside a live telecom order pipeline, where a broken Business Rule or a bad API payload means a customer's order stops moving.</p>
+    <p>I joined CubeSimple in Chennai in June 2025 as an Analyst Trainee and was promoted to Analyst in December 2025. My work sits on Telecommunications Service Management (TSM) and Order Management, plus core ITSM. I debug and fix scripts and workflows, validate the REST integrations on either side of an order, and act as the client's technical contact on P1/P2 bridge calls.</p>
+    <p>Outside work, I build scoped apps on my own Personal Developer Instance to practise the full build side of the platform: data model, scripting, Flow Designer, security and Import Sets. Two of them are below, with their source on GitHub.</p>
+    <p>I hold a B.Tech in Information Technology (CGPA 8.27) and I'm certified as a ServiceNow CSA and CIS-Data Foundations. I'm now looking for a ServiceNow Developer role with more build work.</p>
+  </div>
+</div></section>
+
+<section id="work"><div class="w">
+  <h2>How I work on production issues</h2>
+  <p class="mute intro">Three kinds of problems I handle every week. Client names and data are left out.</p>
+  <div class="cases" id="cases"></div>
+</div></section>
+
 <section id="experience"><div class="w two">
   <div class="side">
     <h2>Experience</h2>
@@ -187,40 +241,105 @@ footer{background:#0b0b0b;color:#8a8a8a;font-size:14px;padding:22px 0;border-top
   <div id="jobs"></div>
 </div></section>
 
-<section id="project" class="proj"><div class="w two">
-  <div class="side">
-    <h2>Leave Management app</h2>
-    <p class="mute">Personal project, built on a ServiceNow Personal Developer Instance.</p>
-  </div>
-  <div>
-    <p>A complete leave application built from scratch: employees request leave, managers approve, balances update in real time and everyone is notified, with no manual follow-ups.</p>
-    <div class="flow" aria-label="How a leave request flows">
-      <div class="step">Request<small>Client Scripts and UI Policies validate the form</small></div><span class="arrow">→</span>
-      <div class="step">Approve<small>Manager approval with UI Actions</small></div><span class="arrow">→</span>
-      <div class="step">Update balance<small>Business Rules and Script Includes</small></div><span class="arrow">→</span>
-      <div class="step">Notify<small>Email notifications to both sides</small></div>
+<section id="projects" class="proj"><div class="w">
+  <h2>Projects</h2>
+  <p class="mute intro">Scoped applications I built on my ServiceNow Personal Developer Instance. Both are committed to GitHub through ServiceNow source control, so the counts below come straight from the code.</p>
+
+  <article class="pj">
+    <div class="pjhead">
+      <div><h3>Leave Management System</h3><p class="mute">Scoped app <code>x_1514214_lms</code> · last committed Nov 2024</p></div>
+      <a class="btn gh" href="https://github.com/Kamalesh-02/Leave-Management-System-ServiceNow-Developer-Instance" rel="noopener">View code on GitHub</a>
     </div>
-    <ul>
-      <li>Business Rules and Script Includes calculate leave balances and accruals the moment a request is submitted.</li>
-      <li>Client Scripts, UI Policies and UI Actions guide users and block invalid submissions before they reach approval.</li>
-      <li>ACLs, roles and groups give each user access only to the records they should see.</li>
-    </ul>
-    <p style="margin-top:22px"><a class="btn" style="border-color:currentColor" href="https://github.com/Kamalesh-02/Leave-Management-System-ServiceNow-Developer-Instance" rel="noopener">View the code on GitHub</a></p>
-    <ul class="tags"><li>Business Rules</li><li>Script Includes</li><li>Client Scripts</li><li>UI Policies</li><li>UI Actions</li><li>ACLs</li><li>Notifications</li><li>GlideRecord</li></ul>
-  </div>
+    <p>Employees request leave, managers approve it in a Flow Designer flow, and balances update automatically. A new user gets a leave bucket the moment their record is created, with the allowance worked out from their country's leave policy and prorated by the month they joined.</p>
+    <div class="flow" aria-label="How a leave request flows">
+      <div class="step">New employee<small>Business Rule on sys_user reads the country's Leave Calculator and creates a prorated leave bucket</small></div><span class="arrow">→</span>
+      <div class="step">Request<small>Client Scripts call a GlideAjax Script Include to show balance and work out duration</small></div><span class="arrow">→</span>
+      <div class="step">Approve<small>"LMS Flow" in Flow Designer routes the request for approval</small></div><span class="arrow">→</span>
+      <div class="step">Update balance<small>Async Business Rule deducts the days and adds them to Taken</small></div>
+    </div>
+    <div class="pjgrid">
+      <div>
+        <h4>Data model</h4>
+        <ul class="dm" id="dm"></ul>
+        <h4>What's in the app</h4>
+        <div class="counts" id="lmsCounts"></div>
+        <h4>Details worth a look</h4>
+        <ul>
+          <li>Leave types: Casual, Earned, Sick and WFH, each tracked separately per employee.</li>
+          <li>Half-day requests: a UI Policy hides End Date and a Client Script sets duration to 0.5.</li>
+          <li>Requests get their own number prefix, LEAVEREQ, and fields like balance and taken are read-only on the form.</li>
+          <li>Two app roles and 13 ACLs control who can read, create, edit or delete each table, and who can call the Ajax Script Include.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>From the code: Script Include <code>lmsAjax</code></h4>
+        <pre><code>var lmsAjax = Class.create();
+lmsAjax.prototype = Object.extendsObject(
+  global.AbstractAjaxProcessor, {
+
+  getLeaveBucket: function() {
+    var gr = new GlideRecord('x_1514214_lms_leave_bucket');
+    gr.addQuery('employee', this.getParameter('sysparm_user'));
+    gr.addQuery('leave_type', this.getParameter('sysparm_leavetype'));
+    gr.query();
+    if (gr.next()) {
+      var leaveDetails = {};
+      leaveDetails.accrued = '' + gr.accrued;
+      leaveDetails.balance = '' + gr.balance;
+      leaveDetails.taken   = '' + gr.taken;
+      return JSON.stringify(leaveDetails);
+    }
+  },
+
+  type: 'lmsAjax'
+});</code></pre>
+        <p class="cap">Called from an onChange Client Script, so the form shows the employee's accrued, taken and remaining leave as soon as they pick a leave type.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="pj">
+    <div class="pjhead">
+      <div><h3>Rotten Potatoes: game review app</h3><p class="mute">Scoped app <code>x_1514214_rp</code> · last committed Sep 2024</p></div>
+      <a class="btn gh" href="https://github.com/Kamalesh-02/Rotten-Potatoes-ServiceNow-Developer-Instance" rel="noopener">View code on GitHub</a>
+    </div>
+    <p>A catalogue of video games where users post star-rated reviews that go through approval. I built it to practise loading data from outside the platform with Import Sets and Transform Maps.</p>
+    <div class="pjgrid">
+      <div>
+        <ul>
+          <li>Games data loaded from an Excel file through an Import Set and the "Game Transform" map, plus a second "Inbound Demo Integration" staging table and map.</li>
+          <li>A before Business Rule marks a game as Released once its release date has passed.</li>
+          <li>An "Add Self" UI Action fills in the reviewer with one click, and a UI Policy locks a review once it's approved.</li>
+          <li>A related list shows every review on its game, and a bar report counts reviews per user.</li>
+        </ul>
+      </div>
+      <div class="counts" id="rpCounts"></div>
+    </div>
+  </article>
 </div></section>
 
 <section id="skills"><div class="w">
-  <h2>Skills</h2>
-  <div class="skills" id="sk"></div>
+  <h2>Skills, and where I've used them</h2>
+  <div class="scroll"><table class="sm" id="sm"></table></div>
+  <p class="cap mute">Also: Python, SQL and HTML, plus GitHub, Figma and IBM Cloud.</p>
 </div></section>
 
 <section id="certifications"><div class="w">
   <h2>Certifications</h2>
   <div class="certs" id="certs"></div>
-  <div class="edu">
-    <h3>B.Tech, Information Technology</h3>
-    <span class="mute">B.S. Abdur Rahman Crescent Institute of Science &amp; Technology, Chennai · 2020 – 2024 · CGPA 8.27/10</span>
+  <div class="eduwrap">
+    <div>
+      <h3>Education</h3>
+      <p><b>B.Tech, Information Technology</b><br><span class="mute">B.S. Abdur Rahman Crescent Institute of Science &amp; Technology, Chennai · 2020 – 2024 · CGPA 8.27/10</span></p>
+    </div>
+    <div>
+      <h3>Achievements</h3>
+      <ul>
+        <li>1st prize, Mock Science Parliament debate competition hosted by GUVI</li>
+        <li>Event lead for "Tech Quest", a technical treasure hunt at the ICON'24 IT symposium</li>
+        <li>3rd place, inter-college paper presentation on cybersecurity attacks on the healthcare sector</li>
+      </ul>
+    </div>
   </div>
 </div></section>
 
@@ -240,13 +359,36 @@ footer{background:#0b0b0b;color:#8a8a8a;font-size:14px;padding:22px 0;border-top
 
 <script>
 {
+const $=id=>document.getElementById(id);
 const nums=[
   ['1,000+','TSM order fallouts resolved'],
   ['60%','fewer recurring fallouts'],
   ['40%','less triage time for the support team'],
   ['2,000+','Incident, Problem and Change tickets resolved']
 ];
-document.getElementById('nums').innerHTML=nums.map(([b,s])=>`<div class="num"><b>${b}</b><span>${s}</span></div>`).join('');
+$('nums').innerHTML=nums.map(([b,s])=>`<div class="num"><b>${b}</b><span>${s}</span></div>`).join('');
+
+const cases=[
+  {t:'Order fallouts in TSM',
+   p:'An order stops partway through its lifecycle and never completes, so the customer’s service never goes live.',
+   a:'Trace the order through its workflow, find the step that failed, and read the Business Rule, Script Include or integration response behind it. Fix the record so the order resumes, then fix the cause so the same fallout stops coming back.',
+   u:['Order Management','Business Rules','Script Includes','Workflows','REST'],
+   r:['1,000+ fallouts resolved','60% fewer recurring fallouts']},
+  {t:'P1/P2 incident bridges',
+   p:'A high-priority outage hits a business-critical service and the client needs answers on the call, not after it.',
+   a:'Join the bridge as the client’s technical point of contact. Pull in developers and functional teams, give real-time updates in plain language, and push the fix through. Afterwards, do root-cause analysis and build a permanent fix.',
+   u:['Incident','Problem','Root-cause analysis','Client communication'],
+   r:['25+ bridges led','25% faster average resolution','35% fewer repeat incidents']},
+  {t:'Integrations and support triage',
+   p:'Orders depend on upstream and downstream systems, and new support engineers took too long to work out where a failure started.',
+   a:'Validate the REST payloads moving in and out of each order stage to catch failures early. Write down every fallout pattern I fix as a runbook with clear troubleshooting steps, so the next person goes straight to the cause.',
+   u:['REST APIs','JSON','Runbooks','SLA monitoring'],
+   r:['SLA compliance above 95%','40% less triage time']}
+];
+$('cases').innerHTML=cases.map((c,i)=>`<article class="case"><h3>${c.t}</h3>
+  <dl><dt>Problem</dt><dd>${c.p}</dd><dt>What I do</dt><dd>${c.a}</dd></dl>
+  <ul class="tags">${c.u.map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="res">${c.r.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
 
 const jobs=[
   {t:'Analyst, ServiceNow',when:'Dec 2025 – Present',items:[
@@ -262,23 +404,35 @@ const jobs=[
     'Ran data imports (Import Sets, Transform Maps), user, group and role administration and Update Set migrations across instances with zero rollbacks.'
   ]}
 ];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.when}</div><div><h3>${j.t}</h3><p class="co">CubeSimple · Chennai</p><ul>${j.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`).join('');
+$('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.when}</div><div><h3>${j.t}</h3><p class="co">CubeSimple · Chennai</p><ul>${j.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div>`).join('');
 
-const sk=[
-  ['ServiceNow development','Business Rules, Client Scripts, Script Includes, GlideRecord, GlideAjax, UI Policies, UI Actions, Data Policies, ACLs, Notifications, Update Sets'],
-  ['Platform and modules','TSM, Order Management, ITSM (Incident, Problem, Change), Service Catalog, Flow Designer, Workflow Editor, CMDB, CSDM, Import Sets, Transform Maps'],
-  ['Integrations','REST and SOAP APIs, JSON, integration error analysis, upstream and downstream order validation'],
-  ['Languages','JavaScript, Python, SQL, HTML'],
-  ['Ways of working','P1/P2 incident bridges, root-cause analysis, client communication, runbooks and technical documentation']
+const dm=[
+  ['Leave Calculator','leave policy per country: leave type, days per year, yearly or monthly assignment, start and end month'],
+  ['Leave Bucket','one per employee and leave type: accrued, taken, balance, last year’s balance'],
+  ['Leave Request','requester, leave type, start and end date, half day, duration, status, approval, comments']
 ];
-document.getElementById('sk').innerHTML=sk.map(([h,p])=>`<div class="sk"><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('dm').innerHTML=dm.map(([t,d])=>`<li><b>${t}</b> ${d}</li>`).join('');
+
+const cnt=(el,a)=>$(el).innerHTML=a.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+cnt('lmsCounts',[[3,'custom tables'],[2,'Business Rules'],[3,'Client Scripts'],[1,'Script Include (GlideAjax)'],[1,'Flow Designer flow'],[2,'UI Policies'],[13,'ACLs'],[2,'roles']]);
+cnt('rpCounts',[[4,'custom tables'],[2,'Transform Maps'],[1,'Business Rule'],[1,'UI Action'],[2,'UI Policies'],[8,'ACLs'],[1,'report'],[1,'related list']]);
+
+const Y='●';
+const sm=[
+  ['Business Rules',1,1],['Client Scripts and UI Policies',1,1],['Script Includes, GlideAjax',1,1],['GlideRecord scripting',1,1],
+  ['Flow Designer and workflows',1,1],['ACLs and roles',1,1],['Import Sets, Transform Maps',1,1],['Scoped app development',0,1],
+  ['REST and SOAP integrations',1,0],['TSM and Order Management',1,0],['ITSM: Incident, Problem, Change',1,0],
+  ['CMDB and CSDM',0,0,'Certified (CIS-DF)'],['Update Sets and migrations',1,0],['Service Catalog',1,0]
+];
+$('sm').innerHTML='<thead><tr><th>Skill</th><th>At work</th><th>In my apps</th></tr></thead><tbody>'+
+  sm.map(([s,w,p,n])=>`<tr><td>${s}</td><td>${n?n:(w?'<span class="y">'+Y+'</span> Yes':'<span class="mute">–</span>')}</td><td>${n?'':(p?'<span class="y">'+Y+'</span> Yes':'<span class="mute">–</span>')}</td></tr>`).join('')+'</tbody>';
 
 const certs=[
-  ['CSA','Certified System Administrator','ServiceNow'],
-  ['CIS','Certified Implementation Specialist – Data Foundations','ServiceNow · CMDB and CSDM'],
-  ['FD','Micro-Certification – Flow Designer','ServiceNow']
+  ['CSA','Certified System Administrator','ServiceNow · Sep 2026','Platform configuration, users and roles, data, security, Service Catalog and core ITSM administration.'],
+  ['CIS','Certified Implementation Specialist – Data Foundations','ServiceNow · Sep 2026','CMDB and the Common Service Data Model (CSDM): how configuration and service data should be structured.'],
+  ['FD','Micro-Certification – Flow Designer','ServiceNow','Building no-code and low-code automation with flows, actions and approvals.']
 ];
-document.getElementById('certs').innerHTML=certs.map(([a,t,p])=>`<div class="cert"><div class="badge">${a}</div><div><h3>${t}</h3><p>${p}</p></div></div>`).join('');
+$('certs').innerHTML=certs.map(([a,t,p,d])=>`<div class="cert"><div class="badge">${a}</div><div><h3>${t}</h3><p>${p}</p><p class="cd">${d}</p></div></div>`).join('');
 }
 </script>
 </body>
