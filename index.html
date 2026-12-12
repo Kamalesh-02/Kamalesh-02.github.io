@@ -6,6 +6,10 @@
 <title>Kamalesh K B · ServiceNow Developer</title>
 <meta name="claude:search" content="A one-page personal portfolio website for a ServiceNow developer, aimed at recruiters and hiring managers. It covers current Service Catalog, Service Portal and CWM work, earlier ITOM and telecom support work, two personal ServiceNow apps with code, skills, certifications and contact links. Developer style with a teal-to-blue accent, glass cards and monospace details, with a dark, light and system theme switch.">
 <meta name="description" content="Kamalesh K B, ServiceNow Developer in Chennai. Service Catalog, Service Portal, CWM and ITSM; previously ITOM Event Management and TSM. CSA and CIS-Data Foundations certified.">
+<meta property="og:title" content="Kamalesh K B · ServiceNow Developer">
+<meta property="og:description" content="Service Catalog, Service Portal and CWM development. CSA and CIS-Data Foundations certified.">
+<meta property="og:image" content="https://kamalesh-02.github.io/photo.jpg">
+<meta property="og:url" content="https://kamalesh-02.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -65,7 +69,10 @@ nav a:hover{color:var(--ink);background:var(--card)}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 14px;border-radius:999px;background:rgba(45,212,191,.1);color:var(--hi);border:1px solid rgba(45,212,191,.3);margin-bottom:22px}
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
 .hero h1{font-size:clamp(40px,6vw,66px);font-weight:800;line-height:1.02;letter-spacing:-.03em}
-.hero .name{font:500 15px "JetBrains Mono",monospace;color:var(--mute);margin:0 0 14px}
+.me{display:flex;align-items:center;gap:14px;margin:0 0 18px}.me img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);box-shadow:0 0 0 4px rgba(45,212,191,.15)}
+.hero .name{font:600 16px "Plus Jakarta Sans",sans-serif;color:var(--ink);margin:0;line-height:1.35}.hero .name span{font:500 13px "JetBrains Mono",monospace;color:var(--mute)}
+.portrait{display:block;width:100%;max-width:300px;aspect-ratio:1;object-fit:cover;border-radius:22px;margin-top:28px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+@media(max-width:900px){.portrait{max-width:220px}}
 .lede{font-size:18px;color:var(--mute);margin:22px 0 28px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:26px;font-size:14px;color:var(--mute)}
 
@@ -193,7 +200,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <div class="hero"><div class="w top">
   <div>
     <span class="pill">ServiceNow Developer · CSA · CIS-DF</span>
-    <p class="name">Kamalesh K B · Chennai, India</p>
+    <div class="me"><img src="photo.jpg" alt="Kamalesh K B" width="64" height="64"><p class="name">Kamalesh K B<br><span>Chennai, India</span></p></div>
     <h1>I build <span class="grad">ServiceNow</span> that people actually use.</h1>
     <p class="lede">Service Catalog items from form to fulfilment, Service Portal dashboards for about 30 fulfillers, and CWM, for a US healthcare client. Before that: ITOM Event Management, and 1,000+ telecom order fallouts resolved.</p>
     <div class="btns">
@@ -219,7 +226,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </div>
 
 <section id="about"><div class="w two">
-  <div><span class="kick">// about</span><h2>About</h2></div>
+  <div><span class="kick">// about</span><h2>About</h2><img class="portrait" src="photo.jpg" alt="Portrait of Kamalesh K B" width="400" height="400" loading="lazy"></div>
   <div class="about">
     <p class="big">I'm a ServiceNow developer at CubeSimple in Chennai. My work has moved from keeping a live platform healthy to building new things on it.</p>
     <p>I joined CubeSimple in June 2025 as an Analyst Trainee, was promoted to Analyst in December 2025, and now work as a ServiceNow Developer. Since October 2026 I've been on development work for a US healthcare client. I've built 8 Service Catalog items end to end so far, with 8 more planned, using Flow Designer, Client Scripts, Business Rules and Variable Sets. I built two Service Portal dashboards from widgets so that about 30 fulfillers work their tasks in the portal instead of the platform UI. I also customise Collaborative Work Management (CWM) to the client's requirements.</p>
