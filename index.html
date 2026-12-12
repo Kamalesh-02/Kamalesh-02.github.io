@@ -215,6 +215,22 @@ nav a.on{color:var(--ink);background:var(--card);box-shadow:inset 0 -2px 0 var(-
 .tile.big .chips{margin-top:18px}
 .tile.hl{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--accInk);border:0}
 .tile.hl p,.tile.hl .n{color:inherit;opacity:.9}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.facts span{display:block;font:500 12px "JetBrains Mono",monospace;color:var(--acc)}.facts b{font-weight:600;font-size:15px}
+.one{color:var(--mute);margin:0 0 16px}
+details.more{margin-top:14px}
+details.more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font:500 13px "JetBrains Mono",monospace;color:var(--acc);padding:6px 0;min-height:32px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:grid;place-items:center;width:20px;height:20px;border-radius:6px;border:1px solid var(--pline);font-size:14px}
+details.more[open]>summary::before{content:"−"}
+details.more>summary:hover{color:var(--ink)}
+details.more>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.case details.more{border-top:1px solid var(--line);padding-top:8px;margin-top:14px}
+.case .res{margin-top:auto}
+.pjmore>summary{font-size:14px!important;border:1px solid var(--line2);border-radius:10px;padding:8px 14px!important}
+.pjmore>summary::before{border:0!important;width:auto!important}
 </style>
 <script>try{var m=localStorage.getItem("theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-mode",m)}catch(e){}</script>
 
@@ -261,10 +277,9 @@ nav a.on{color:var(--ink);background:var(--card);box-shadow:inset 0 -2px 0 var(-
 <section id="about"><div class="w two">
   <div><span class="kick">// about</span><h2>About</h2><img class="portrait" src="photo.jpg" alt="Portrait of Kamalesh K B" width="400" height="400" loading="lazy"></div>
   <div class="about">
-    <p class="big">I'm a ServiceNow developer at CubeSimple in Chennai. My work has moved from keeping a live platform healthy to building new things on it.</p>
-    <p>I joined CubeSimple in June 2025 as an Analyst Trainee, was promoted to Analyst in December 2025, and now work as a ServiceNow Developer. Since October 2026 I've been on development work for a US healthcare client. I've built 8 Service Catalog items end to end so far, with 8 more planned, using Flow Designer, Client Scripts, Business Rules and Variable Sets. I built two Service Portal dashboards from widgets so that about 30 fulfillers work their tasks in the portal instead of the platform UI. I also customise Collaborative Work Management (CWM) to the client's requirements.</p>
-    <p>From May to September 2026 I worked on ITOM Event Management for a global data-centre client: event rules, event and alert correlation, alert management rules and the Event → Alert → Incident flow. From June 2025 to May 2026 I supported a US telecom client's TSM and Order Management. There I debugged Business Rules, Script Includes and REST integrations behind 1,000+ order fallouts and led P1/P2 incident bridges.</p>
-    <p>Outside work, I build scoped apps on my own Personal Developer Instance. Two of them are below, with their source on GitHub. I hold a B.Tech in Information Technology (CGPA 8.27) and I'm certified as a ServiceNow CSA and CIS-Data Foundations.</p>
+    <p class="big">ServiceNow developer at CubeSimple, Chennai. I've gone from keeping a live platform healthy to building new things on it.</p>
+    <p>Today I build Service Catalog items, Service Portal dashboards and CWM for a US healthcare client. Before that: ITOM Event Management, and production support for a US telecom client. Outside work, I build scoped apps on my own instance.</p>
+    <div class="facts" id="facts"></div>
   </div>
 </div></section>
 
@@ -303,6 +318,7 @@ nav a.on{color:var(--ink);background:var(--card);box-shadow:inset 0 -2px 0 var(-
       <div class="step">Approve<small>"LMS Flow" in Flow Designer routes the request for approval</small></div>
       <div class="step">Update balance<small>Async Business Rule deducts the days and adds them to Taken</small></div>
     </div>
+    <details class="more pjmore"><summary>See how it's built</summary>
     <div class="pjgrid">
       <div>
         <h4>Data model</h4>
@@ -342,6 +358,7 @@ lmsAjax.prototype = Object.<span class="f">extendsObject</span>(
         <p class="cap">Called from an onChange Client Script, so the form shows the employee's accrued, taken and remaining leave as soon as they pick a leave type.</p>
       </div>
     </div>
+    </details>
   </article>
 
   <article class="glass pj">
@@ -350,6 +367,7 @@ lmsAjax.prototype = Object.<span class="f">extendsObject</span>(
       <a class="btn" href="https://github.com/Kamalesh-02/Rotten-Potatoes-ServiceNow-Developer-Instance" rel="noopener">View code on GitHub ↗</a>
     </div>
     <p class="mute">A catalogue of video games where users post star-rated reviews that go through approval. I built it to practise loading data from outside the platform with Import Sets and Transform Maps.</p>
+    <details class="more pjmore"><summary>See what's inside</summary>
     <div class="pjgrid">
       <ul>
         <li>Games data loaded from an Excel file through an Import Set and the "Game Transform" map, plus a second "Inbound Demo Integration" staging table and map.</li>
@@ -359,6 +377,7 @@ lmsAjax.prototype = Object.<span class="f">extendsObject</span>(
       </ul>
       <div class="counts" id="rpCounts"></div>
     </div>
+    </details>
   </article>
 </div></section>
 
@@ -415,38 +434,39 @@ $('rows').innerHTML=[['#2dd4bf',90],['#60a5fa',70],['#fbbf24',82],['#2dd4bf',55]
 const stats=[['8','Service Catalog items built, 8 more planned'],['~30','fulfillers working in my portal dashboards'],['1,000+','telecom order fallouts resolved'],['60%','fewer recurring fallouts']];
 $('stats').innerHTML=stats.map(([b,s])=>`<div class="glass stat"><b>${b}</b><span>${s}</span></div>`).join('');
 
-const card=c=>`<article class="glass case"><h3>${c.t}</h3>
-  <dl><dt>${c.pl||'problem'}</dt><dd>${c.p}</dd><dt>what I do</dt><dd>${c.a}</dd></dl>
+$('facts').innerHTML=[['Experience','1.5+ years'],['Role','ServiceNow Developer'],['Certified','CSA · CIS-DF'],['Education','B.Tech IT · 8.27 CGPA'],['Based in','Chennai, India'],['Open to','India · UAE · Remote']].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
+const card=c=>`<article class="glass case"><h3>${c.t}</h3><p class="one">${c.o}</p>
   <ul class="chips">${c.u.map(x=>`<li>${x}</li>`).join('')}</ul>
-  ${c.r?`<div class="res">${c.r.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</article>`;
+  ${c.r?`<div class="res">${c.r.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
+  <details class="more"><summary>How I did it</summary><dl><dt>${c.pl||'problem'}</dt><dd>${c.p}</dd><dt>what I do</dt><dd>${c.a}</dd></dl></details></article>`;
 const casesNow=[
-  {t:'Service Catalog, form to fulfilment',pl:'the need',
+  {t:'Service Catalog, form to fulfilment',o:'Catalog items built end to end, from request form to fulfilment.',pl:'the need',
    p:'Requests need a clear form for the requester and a clean path through approval to the team that does the work.',
    a:'Build catalog items end to end: the request form, Variable Sets, Client Scripts on the form, Business Rules, and Flow Designer flows that run approval and fulfilment.',
    u:['Service Catalog','Flow Designer','Variable Sets','Client Scripts','Business Rules'],
    r:['8 catalog items built','8 more in the pipeline']},
-  {t:'Fulfiller dashboards in Service Portal',pl:'the need',
+  {t:'Fulfiller dashboards in Service Portal',o:'Fulfillers complete their work in the portal, never the platform UI.',pl:'the need',
    p:'Fulfillers had to switch into the platform UI to work their tasks.',
    a:'Built two fulfiller dashboards from Service Portal widgets. Fulfillers see and complete their work in the portal itself, so they never need the platform UI.',
    u:['Service Portal','Widgets','Fulfilment','UX'],
    r:['About 30 fulfillers use them','Faster fulfilment']},
-  {t:'Collaborative Work Management',pl:'the need',
+  {t:'Collaborative Work Management',o:'CWM customised to how the client\u2019s teams plan and track work.',pl:'the need',
    p:'The client’s teams plan and track work together on the platform, in their own way.',
    a:'Customise ServiceNow CWM to the client’s requirements.',
    u:['CWM','ITSM']}
 ];
 const cases=[
-  {t:'Order fallouts in TSM',
+  {t:'Order fallouts in TSM',o:'Found why orders stopped mid-lifecycle and fixed the cause.',
    p:'An order stops partway through its lifecycle and never completes, so the customer’s service never goes live.',
    a:'Trace the order through its workflow, find the step that failed, and read the Business Rule, Script Include or integration response behind it. Fix the record so the order resumes, then fix the cause so the same fallout stops coming back.',
    u:['Order Management','Business Rules','Script Includes','Workflows','REST'],
    r:['1,000+ fallouts resolved','60% fewer recurring fallouts']},
-  {t:'P1/P2 incident bridges',
+  {t:'P1/P2 incident bridges',o:'The client\u2019s technical voice on high-priority outage calls.',
    p:'A high-priority outage hits a business-critical service and the client needs answers on the call, not after it.',
    a:'Join the bridge as the client’s technical point of contact. Pull in developers and functional teams, give real-time updates in plain language, and push the fix through. Afterwards, do root-cause analysis and build a permanent fix.',
    u:['Incident','Problem','RCA','Client comms'],
    r:['25+ bridges led','25% faster average resolution','35% fewer repeat incidents']},
-  {t:'Integrations and support triage',
+  {t:'Integrations and support triage',o:'Caught integration failures early and wrote runbooks for the team.',
    p:'Orders depend on upstream and downstream systems, and new support engineers took too long to work out where a failure started.',
    a:'Validate the REST payloads moving in and out of each order stage to catch failures early. Write down every fallout pattern I fix as a runbook with clear troubleshooting steps, so the next person goes straight to the cause.',
    u:['REST APIs','JSON','Runbooks','SLA'],
@@ -467,16 +487,16 @@ const jobs=[
   ]},
   {t:'TSM, Order Management and ITSM',c:'US telecom client',when:'Jun 2025 – May 2026',items:[
     'Resolved <strong>1,000+ TSM order fallouts</strong> by debugging Business Rules, Script Includes and workflow failures, cutting recurring fallouts by <strong>60%</strong>.',
-    'Built permanent fixes in custom workflows, Business Rules and API integrations after root-cause analysis, reducing repeat incidents by 35%.',
     'Led 25+ P1/P2 incident bridge calls as the client’s technical point of contact, cutting average resolution time by 25%.',
     'Validated upstream and downstream REST integrations across the order lifecycle, catching failures early and holding SLA compliance above 95%.',
     'Wrote fallout runbooks and troubleshooting guides that cut triage time for the support team by <strong>40%</strong>.',
+    'Built permanent fixes in custom workflows, Business Rules and API integrations after root-cause analysis, reducing repeat incidents by 35%.',
     'Configured TSM and Order Management forms, workflows and conditional field logic used by 15+ order-handling staff.',
     'Resolved <strong>2,000+ Incident, Problem and Change tickets</strong> within SLA as L1/L2 support, with about 90% first-contact resolution.',
     'Ran data imports (Import Sets, Transform Maps), user, group and role administration and Update Set migrations across instances with zero rollbacks.'
   ]}
 ];
-$('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.when}</div><h3>${j.t}</h3><p class="co">${j.c}</p><ul>${j.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+$('jobs').innerHTML=jobs.map(j=>{const a=j.items.slice(0,3),b=j.items.slice(3);return `<div class="job"><div class="when">${j.when}</div><h3>${j.t}</h3><p class="co">${j.c}</p><ul>${a.map(i=>`<li>${i}</li>`).join('')}</ul>${b.length?`<details class="more"><summary>Show ${b.length} more</summary><ul>${b.map(i=>`<li>${i}</li>`).join('')}</ul></details>`:''}</div>`}).join('');
 
 const dm=[
   ['leave_calculator','Leave policy per country: leave type, days per year, yearly or monthly assignment, start and end month'],
