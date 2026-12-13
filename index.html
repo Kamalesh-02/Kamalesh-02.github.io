@@ -232,6 +232,31 @@ details.more>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2
 .case .res{margin-top:auto}
 .pjmore>summary{font-size:14px!important;border:1px solid var(--line2);border-radius:10px;padding:8px 14px!important}
 .pjmore>summary::before{border:0!important;width:auto!important}
+
+/* ---- 3D layer ---- */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.9}
+.hero .top>div:last-child{perspective:1200px}
+.mock{overflow:visible;background:rgba(13,18,26,.72);backdrop-filter:blur(6px);transform-style:preserve-3d;transform:rotateY(var(--ry,-14deg)) rotateX(var(--rx,8deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform;box-shadow:0 40px 90px rgba(0,0,0,.35)}
+.mock .mbar{border-radius:18px 18px 0 0}
+.mbody,.mock .panel,.mflow{transform-style:preserve-3d}
+.mock .panel{transform:translateZ(34px);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.mflow{transform:translateZ(22px)}
+.mflow b:last-child{transform:translateZ(28px);box-shadow:0 10px 24px rgba(45,212,191,.35)}
+.mcap{transform:translateZ(0)}
+.tilt{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .35s ease,border-color .2s;position:relative}
+.tilt.on{transition:transform .08s linear,border-color .2s}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--gx,50%) var(--gy,50%),rgba(94,234,212,.14),transparent 60%)}
+.tilt.on::after{opacity:1}
+.tilt>h3,.tilt>.badge,.tilt>b{transform:translateZ(24px)}
+.rv{transform:perspective(900px) translateY(26px) rotateX(10deg);transform-origin:50% 100%}
+.rv.in{transform:none}
+.rv.in.tilt{transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))}
+@media(max-width:900px){.mock{--ry:0deg;--rx:10deg}}
+:root[data-mode=light] .mock{background:rgba(255,255,255,.8)}
+@media(prefers-color-scheme:light){:root:not([data-mode=dark]) .mock{background:rgba(255,255,255,.8)}}
+@media(prefers-reduced-motion:reduce){.mock{transform:none}.tilt{transform:none!important}.rv{transform:none}}
+@media print{#scene{display:none}}
 </style>
 <script>try{var m=localStorage.getItem("theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-mode",m)}catch(e){}</script>
 
@@ -247,7 +272,7 @@ details.more>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2
 </div></header>
 
 <main id="top">
-<div class="hero"><div class="w top">
+<div class="hero"><canvas id="scene" aria-hidden="true"></canvas><div class="w top">
   <div>
     <span class="pill">ServiceNow Developer · CSA · CIS-DF</span>
     <div class="me"><img src="photo.jpg" alt="Kamalesh K B" width="64" height="64"><p class="name">Kamalesh K B<br><span>Chennai, India</span></p></div>
@@ -541,6 +566,68 @@ const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const 
 document.querySelectorAll('main section[id]').forEach(sec=>so.observe(sec));
 const tt=$('toTop');addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>900),{passive:true});
 $('certs').innerHTML=certs.map(([a,t,p,d])=>`<div class="glass cert"><div class="badge">${a}</div><div><h3>${t}</h3><p>${p}</p><p class="cd">${d}</p></div></div>`).join('');
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* 3D tilt on cards */
+if(fine&&!reduce){
+  document.querySelectorAll('.case,.tile,.cert,.stat').forEach(el=>{
+    el.classList.add('tilt');
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      el.style.setProperty('--ty',((x-.5)*10).toFixed(2)+'deg');el.style.setProperty('--tx',((.5-y)*10).toFixed(2)+'deg');
+      el.style.setProperty('--gx',(x*100)+'%');el.style.setProperty('--gy',(y*100)+'%');el.classList.add('on')});
+    el.addEventListener('pointerleave',()=>{el.style.setProperty('--tx','0deg');el.style.setProperty('--ty','0deg');el.classList.remove('on')});
+  });
+}
+/* portal mock follows the pointer */
+const mock=document.querySelector('.mock'),hero=document.querySelector('.hero');
+let mx=0,my=0;
+if(fine&&!reduce)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;
+  mock.style.setProperty('--ry',(-14+mx*16).toFixed(2)+'deg');mock.style.setProperty('--rx',(8-my*12).toFixed(2)+'deg')});
+/* three.js hero scene: a slowly turning network of nodes, like a CMDB graph */
+const cv=document.getElementById('scene');
+if(window.THREE&&cv){
+  const small=innerWidth<700;
+  const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.z=11;
+  const G=new THREE.Group();S.add(G);
+  const N=small?70:130,pts=[],rad=3.6;
+  for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=i*2.399963;pts.push(new THREE.Vector3(Math.cos(t)*r*rad,y*rad,Math.sin(t)*r*rad))}
+  const seg=[];pts.forEach((a,i)=>{let n=0;for(let j=i+1;j<N&&n<3;j++)if(a.distanceTo(pts[j])<1.25){seg.push(a,pts[j]);n++}});
+  const lm=new THREE.LineBasicMaterial({transparent:true,opacity:.28});
+  G.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg),lm));
+  const pm=new THREE.PointsMaterial({size:small?.09:.075,transparent:true,opacity:.95});
+  G.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(pts),pm));
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,1),new THREE.MeshBasicMaterial({wireframe:true,transparent:true,opacity:.22}));G.add(core);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(4.3,.012,8,160),new THREE.MeshBasicMaterial({transparent:true,opacity:.22}));ring.rotation.x=1.25;G.add(ring);
+  const dust=[];for(let i=0;i<(small?120:260);i++)dust.push(new THREE.Vector3((Math.random()-.5)*26,(Math.random()-.5)*14,(Math.random()-.5)*10-4));
+  const dm=new THREE.PointsMaterial({size:.035,transparent:true,opacity:.5});S.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(dust),dm));
+  const paint=()=>{const cs=getComputedStyle(document.documentElement),a=cs.getPropertyValue('--acc').trim(),b=cs.getPropertyValue('--acc2').trim(),light=cs.colorScheme.includes('light');
+    pm.color.set(a);lm.color.set(b);core.material.color.set(a);ring.material.color.set(b);dm.color.set(light?'#64748b':'#9aa7b4');
+    lm.opacity=light?.35:.28;cv.style.opacity=light?.75:.9};
+  paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change',paint);
+  const size=()=>{const w=hero.clientWidth,h=hero.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();
+    const hr=hero.getBoundingClientRect(),mr=mock.getBoundingClientRect();
+    const v=new THREE.Vector3(((mr.left+mr.width/2-hr.left)/w)*2-1,-(((mr.top+mr.height/2-hr.top)/h)*2-1),.5).unproject(C).sub(C.position).normalize();
+    G.position.copy(C.position).add(v.multiplyScalar(-C.position.z/v.z));
+    const wpp=2*Math.tan(C.fov*Math.PI/360)*C.position.z/h;G.scale.setScalar(mr.width*(w>900?.62:.6)*wpp/3.6)};
+  size();new ResizeObserver(size).observe(hero);
+  let vis=true,raf=0,t0=performance.now();
+  const draw=now=>{const t=(now-t0)/1000;G.rotation.y=t*.08+mx*.5;G.rotation.x=.25+my*.3;core.rotation.y=-t*.25;core.rotation.x=t*.1;ring.rotation.z=t*.05;R.render(S,C)};
+  const loop=now=>{draw(now);raf=vis&&!document.hidden?requestAnimationFrame(loop):0};
+  if(reduce)draw(t0);else{
+    new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)}).observe(hero);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!raf)raf=requestAnimationFrame(loop)});
+  }
+  window.__draw=draw;
+}
 }
 </script>
 </body>
